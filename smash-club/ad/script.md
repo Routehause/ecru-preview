@@ -12,3 +12,15 @@ Rule four? Bring a napkin.
 Smash Club. Maida Vale.
 
 End card: SMASH. EAT. REPEAT.
+
+---
+
+# Version 2 (28s)
+
+Same lines as above, then:
+
+Or just use a fry.
+Smash. Eat. Repeat.
+Smash Club, LDN. Maida Vale.
+
+End card: each word lands as it is spoken, then SMASHCLUB.LDN / MAIDA VALE.
