@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1240">
+<title>Spudbae — Menu board 50 × 70 cm</title>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:block}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{--bg:#0e1112;--panel:#161b1c;--line:#2a3233;--teal:#22bfc2;--cream:#f4eedf;--mute:#9aa5a4;--orange:#ff8a2a;--red:#e2463b;--green:#4fb35a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--cream)}
+.board{width:1240px;height:1736px;margin:0 auto;position:relative;overflow:hidden;padding:44px 56px 0;
+  background:radial-gradient(900px 520px at 78% 4%,#16302f 0%,transparent 70%),var(--bg)}
+.d{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:.94;letter-spacing:.012em}
+.cap{font-weight:700;font-size:14.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:98px}
+h1 em{font-style:normal;color:var(--teal)}
+.logo{position:absolute;right:56px;top:30px;height:214px;width:214px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.5))}
+.base{display:flex;gap:24px;align-items:baseline;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.base p{font-size:18.5px;font-weight:500}
+.base p b{font-weight:800;color:var(--teal)}
+
+.label{display:flex;align-items:baseline;gap:16px;margin:30px 0 0}
+.label .d{font-size:30px;color:var(--teal)}
+.label .p{font-size:30px;color:var(--orange)}
+.label i{flex:1;height:1px;background:var(--line);align-self:center}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;position:relative}
+.bowl{filter:drop-shadow(0 20px 16px rgba(0,0,0,.6))}
+.bowl img{width:100%;height:100%;object-fit:contain;display:block}
+.flag{width:27px;height:18px;border-radius:2px;display:block;flex:none}
+.heat{display:flex;gap:5px}
+.heat b{width:11px;height:11px;border-radius:50%;background:#333c3d;display:block}
+.heat b.on{background:var(--red)}
+.v{color:var(--green);border:1.5px solid var(--green);border-radius:20px;padding:2px 9px 1px;font-size:12.5px;font-weight:800;letter-spacing:.1em}
+.meta{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+/* the big two */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.two .card{height:292px;display:flex;align-items:center;padding:0 24px 0 0}
+.two .bowl{flex:none;width:272px;height:272px;margin:-30px 4px 0 -24px}
+.two .card>div:last-child{flex:1;min-width:0}
+.two .name{font-size:74px;white-space:nowrap}
+.two .name.sm{font-size:60px}
+.two .tag{font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px;color:var(--teal)}
+.two .desc{font-weight:600;font-size:17.5px;line-height:1.28;margin-top:10px}
+.two .price{font-size:60px;color:var(--orange);margin-top:10px}
+.goat{background:var(--teal)!important;border-color:var(--teal)!important;color:#071415}
+.goat .tag{color:#071415!important;opacity:.8}
+.goat .price{color:#071415!important}
+.goat .bowl{filter:drop-shadow(0 20px 16px rgba(0,0,0,.45))}
+
+/* specials */
+.sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:66px}
+.sp .card{padding:0 22px 20px}
+.sp .bowl{width:236px;height:236px;margin:-54px auto -6px}
+.sp .name{font-size:58px}
+.sp .top{font-weight:800;font-size:21px;margin-top:8px;white-space:nowrap}
+.sp .sub{font-weight:500;font-size:16px;color:var(--mute);margin-top:7px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.sp .meta{margin-top:18px}
+.sp .price{position:absolute;right:20px;bottom:14px;font-size:50px;color:var(--orange)}
+
+/* classics */
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.cl .card{height:186px;display:flex;align-items:center;padding:0 14px 0 0}
+.cl .bowl{flex:none;width:176px;height:176px;margin:-18px 2px 0 -20px}
+.cl .name{font-size:39px;line-height:.98}
+.cl .top{font-weight:800;font-size:16.5px;margin-top:8px;white-space:nowrap}
+.cl .price{position:absolute;right:16px;bottom:10px;font-size:42px;color:var(--orange)}
+.cl .v{position:absolute;right:14px;top:14px}
+.cl .card>div:not(.bowl):not(.price){margin-top:-24px}
+
+.extras{display:flex;align-items:baseline;gap:22px;margin-top:28px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.extras ul{display:flex;flex:1;justify-content:space-between;list-style:none;font-weight:600;font-size:18.5px}
+.extras li b,.list li b{font-family:Anton;font-weight:400;font-size:23px;color:var(--orange);margin-left:8px}
+
+/* drinks + sweet */
+.end{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:28px;margin-top:30px}
+.end .card{height:168px;display:flex;align-items:center;padding:0 24px 0 0}
+.end .pic{flex:none;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6))}
+.end .pic img{width:100%;height:100%;object-fit:contain;display:block}
+.end .bottle{width:78px;height:176px;margin:-14px 22px 0 26px}
+.end .crumble{width:176px;height:176px;margin:-16px 6px 0 -18px}
+.end h3{font-size:30px;color:var(--teal);margin-bottom:12px}
+.list{list-style:none;display:grid;grid-template-columns:repeat(2,auto);gap:9px 26px;font-weight:600;font-size:17.5px;white-space:nowrap}
+.list.one{grid-template-columns:auto}
+.list li{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.list li span{color:var(--mute);font-weight:500}
+
+footer{position:absolute;left:56px;right:56px;bottom:0;height:54px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+footer .cap{font-size:12.5px;letter-spacing:.16em}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="jm" viewBox="0 0 60 40"><rect width="60" height="40" fill="#009b3a"/><path d="M0 0 30 20 0 40ZM60 0 30 20 60 40Z" fill="#111"/><path d="M0 0 60 40M60 0 0 40" stroke="#fed100" stroke-width="7"/></symbol>
+  <symbol id="tr" viewBox="0 0 60 40"><rect width="60" height="40" fill="#e30a17"/><circle cx="22" cy="20" r="10" fill="#fff"/><circle cx="24.6" cy="20" r="8" fill="#e30a17"/><path fill="#fff" d="M28 20 31.38 18.82 31.45 15.24 33.62 18.1 37.05 17.06 35 20 37.05 22.94 33.62 21.9 31.45 24.76 31.38 21.18Z"/></symbol>
+  <symbol id="in" viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><rect width="60" height="13.4" fill="#ff9933"/><rect y="26.6" width="60" height="13.4" fill="#138808"/><circle cx="30" cy="20" r="4.6" fill="none" stroke="#000080" stroke-width="1.4"/><circle cx="30" cy="20" r="1" fill="#000080"/></symbol>
+  <symbol id="mx" viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><rect width="20" height="40" fill="#006847"/><rect x="40" width="20" height="40" fill="#ce1126"/><ellipse cx="30" cy="20" rx="4.6" ry="4" fill="#8a6a2f"/></symbol>
+</defs></svg>
+
+<main class="board">
+  <img class="logo" src="img3/logo.png" alt="Spudbae">
+  <h1 class="d">Around the world<br><em>in one spud.</em></h1>
+  <section class="base">
+    <span class="cap">Every spud</span>
+    <p>Served with <b>plain or garlic butter, sea salt, black pepper</b> and our <b>2-cheese mix.</b></p>
+  </section>
+
+  <section class="two">
+    <article class="card goat"><div class="bowl"><img src="img3/goat.png" alt=""></div>
+      <div><h2 class="d name">The GOAT</h2>
+      <p class="tag">The greatest spud of all time</p>
+      <p class="desc">Half pulled jerk chicken, half garlic chilli chicken, a scoop of coleslaw, crispy onions and garlic mayo.</p>
+      <div class="d price">£15</div></div></article>
+    <article class="card"><div class="bowl"><img src="img3/combo.png" alt=""></div>
+      <div><h2 class="d name sm">50/50<br>Combo</h2>
+      <p class="tag">Half and half</p>
+      <p class="desc">Any two toppings of your choice, one on each half.</p>
+      <div class="d price">£12</div></div></article>
+  </section>
+
+  <div class="label"><span class="d">Specials</span><span class="d p">£10</span><i></i><span class="cap">Around the world</span></div>
+  <section class="sp">
+    <article class="card"><div class="bowl"><img src="img3/jerkish.png" alt=""></div>
+      <h2 class="d name">Jerkish</h2>
+      <p class="top">Pulled jerk chicken</p><p class="sub"><svg class="flag"><use href="#jm"/></svg><svg class="flag"><use href="#tr"/></svg>Jamaica meets Turkey</p>
+      <div class="meta"><span class="heat"><b class="on"></b><b></b><b></b><b></b><b></b></span>Heat 1/5</div>
+      <div class="d price">£10</div></article>
+    <article class="card"><div class="bowl"><img src="img3/bombay.png" alt=""></div>
+      <h2 class="d name">Bombay</h2>
+      <p class="top">Garlic chilli chicken</p><p class="sub"><svg class="flag"><use href="#in"/></svg>Rich, garlicky, gentle kick</p>
+      <div class="meta"><span class="heat"><b class="on"></b><b class="on"></b><b></b><b></b><b></b></span>Heat 2/5</div>
+      <div class="d price">£10</div></article>
+    <article class="card"><div class="bowl"><img src="img3/mexican.png" alt=""></div>
+      <h2 class="d name">Mexican</h2>
+      <p class="top">Chilli con carne</p><p class="sub"><svg class="flag"><use href="#mx"/></svg>Our hottest</p>
+      <div class="meta"><span class="heat"><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b></span>Heat 3/5</div>
+      <div class="d price">£10</div></article>
+  </section>
+
+  <div class="label"><span class="d">Classics</span><span class="d p">£9</span><i></i></div>
+  <section class="cl">
+    <article class="card"><div class="bowl"><img src="img3/british.png" alt=""></div>
+      <div><h2 class="d name">British</h2><p class="top">Heinz beans</p><span class="v">V</span></div><div class="d price">£9</div></article>
+    <article class="card"><div class="bowl"><img src="img3/fishy.png" alt=""></div>
+      <div><h2 class="d name">Somethin Fishy</h2><p class="top">2 scoops of tuna</p></div><div class="d price">£9</div></article>
+    <article class="card"><div class="bowl"><img src="img3/slaw.png" alt=""></div>
+      <div><h2 class="d name">Fresh Slaw</h2><p class="top">Homemade coleslaw</p><span class="v">V</span></div><div class="d price">£9</div></article>
+  </section>
+
+  <section class="extras"><span class="cap">Extras</span>
+    <ul><li>Fresh slaw<b>£3</b></li><li>Extra cheese<b>£2</b></li><li>Crispy onions<b>£1</b></li><li>Jalapeños<b>£1</b></li><li>Sweetcorn<b>£1</b></li></ul></section>
+
+  <section class="end">
+    <article class="card"><div class="pic bottle"><img src="img3/lemonade.png" alt=""></div>
+      <div><h3 class="d">Drinks</h3>
+      <ul class="list"><li>Strawbae lemonade<b>£3</b></li><li>Red Bull<b>£3</b></li><li>Cans<b>£2</b></li><li>Water<b>£2</b></li></ul></div></article>
+    <article class="card"><div class="pic crumble"><img src="img3/crumble.png" alt=""></div>
+      <div><h3 class="d">Sweet Treatz</h3>
+      <ul class="list one"><li>Apple crumble &amp; custard<b>£7</b></li><li><span>Add Biscoff crumble</span><b>£1</b></li></ul></div></article>
+  </section>
+
+  <footer><span class="cap"><span class="v">V</span>&nbsp; Vegetarian &nbsp;·&nbsp; Allergies? Tell us before you order</span><span class="cap">@spud.bae &nbsp;·&nbsp; Made with love</span></footer>
+</main>
+</body>
+</html>

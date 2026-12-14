@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=2250">
+<title>Spudbae — Why We're Different banner 75 × 25 cm</title>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:block}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{--bg:#0e1112;--panel:#161b1c;--line:#2a3233;--teal:#22bfc2;--cream:#f4eedf;--mute:#9aa5a4;--orange:#ff8a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--cream)}
+.board{width:2250px;height:750px;position:relative;overflow:hidden;padding:36px 56px 0;
+  background:radial-gradient(1100px 520px at 12% 0%,#16302f 0%,transparent 70%),var(--bg)}
+.d{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:.94;letter-spacing:.012em}
+.head{display:flex;align-items:center;gap:34px;height:150px}
+.logo{height:150px;width:150px;flex:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+h1{font-size:132px;white-space:nowrap}
+h1 em{font-style:normal;color:var(--teal)}
+.head p{margin-left:auto;text-align:right}
+.head p b{display:block;font-family:Anton;font-weight:400;text-transform:uppercase;font-size:44px;line-height:1.02;letter-spacing:.012em}
+.head p b em{font-style:normal;color:var(--orange)}
+
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:44px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;height:420px;position:relative;padding:30px 30px 0}
+.card h2{font-size:44px;color:var(--teal);line-height:1}
+.card p{font-weight:500;font-size:20px;line-height:1.36;margin-top:16px}
+.tag{position:absolute;left:30px;bottom:26px;font-family:Anton;text-transform:uppercase;font-size:24px;line-height:1.1;color:var(--orange);letter-spacing:.02em}
+.pic{position:absolute;filter:drop-shadow(0 20px 16px rgba(0,0,0,.6))}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.chips span{font-family:Anton;text-transform:uppercase;font-size:24px;letter-spacing:.04em;border:1.5px solid var(--line);background:#0e1112;border-radius:8px;padding:8px 13px 6px}
+.towns{position:absolute;right:30px;bottom:20px;text-align:right}
+.towns b{display:block;font-family:Anton;font-weight:400;font-size:86px;line-height:.9;color:var(--orange)}
+.towns span{font-weight:800;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.foot{position:absolute;left:56px;right:56px;bottom:0;height:62px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.foot b{color:var(--teal);font-weight:800}
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="head">
+    <img class="logo" src="img3/logo.png" alt="Spudbae">
+    <h1 class="d">Why we’re <em>different</em></h1>
+    <p><b>Fresh food. Big flavour.<br><em>Made with love.</em></b></p>
+  </header>
+
+  <section class="cards">
+    <article class="card"><h2 class="d">Made with<br>passion</h2>
+      <p style="max-width:272px">We take pride in our business and do it with passion. Great food brings people together, and that’s what we’re all about.</p>
+      <div class="tag">Real people.<br>Real flavour.</div>
+      <div class="pic" style="width:236px;height:236px;right:-20px;bottom:-24px"><img src="img3/goat.png" alt=""></div></article>
+
+    <article class="card"><h2 class="d">Freshly cooked<br>&amp; homemade</h2>
+      <p style="max-width:272px">All our toppings are home cooked fresh. All our sauces are homemade, and our spuds are seriously delicious.</p>
+      <div class="tag">Fresh ingredients.<br>Bigger flavours.</div>
+      <div class="pic" style="width:140px;height:140px;right:-18px;top:112px"><img src="img3/chilli.png" alt=""></div>
+      <div class="pic" style="width:140px;height:140px;right:-18px;top:246px"><img src="img3/jerk.png" alt=""></div>
+      <div class="pic" style="width:124px;height:124px;right:104px;top:276px"><img src="img3/coleslaw.png" alt=""></div></article>
+
+    <article class="card"><h2 class="d">Quality from<br>food to packaging</h2>
+      <p style="max-width:272px">We use only the best brands. Our packaging keeps your Spudbae tasting great, so just pop the lid back on.</p>
+      <div class="tag">Eat now. Save for later.<br>Same great flavour.</div>
+      <div class="pic" style="width:236px;height:236px;right:-20px;bottom:-24px"><img src="img3/lidded.png" alt=""></div></article>
+
+    <article class="card"><h2 class="d">Big partnerships<br>&amp; bigger plans</h2>
+      <p>We work with some big names and we’re super proud for a reason.</p>
+      <div class="chips"><span>Sidemen</span><span>KSI</span><span>Baller League</span><span>Goals</span><span>Bromley FC</span></div>
+      <div class="towns"><b>30+</b><span>Towns and counting</span></div></article>
+  </section>
+
+  <footer class="foot"><span>Jacket potatoes, fully loaded</span><span>Find us <b>@spud.bae</b></span></footer>
+</main>
+</body>
+</html>
