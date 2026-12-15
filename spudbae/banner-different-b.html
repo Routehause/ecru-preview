@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=2250">
+<title>Spudbae — Why We're Different banner 75 × 25 cm (bright)</title>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:block}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:Marker;src:url(fonts/marker.woff2) format("woff2");font-display:block}
+:root{--teal:#22bfc2;--cream:#f4eedf;--orange:#ff7a1a;--yellow:#ffe14a;--ink:#0e1112;--text:#141819;--h1:#0e1112;--paper:#fbf8f0;--dash:#d9d3c4;--note:#0e1112;--hb2:#0e1112;--foot:#0e1112;--footb:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--text)}
+.board{width:2250px;height:750px;position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 100%,#17a4a7 0%,transparent 70%),#22c4c7}
+.d{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:.94;letter-spacing:.012em}
+.m{font-family:Marker,cursive;text-transform:uppercase;line-height:1.02}
+.brush{display:inline-block;position:relative;z-index:0;padding:.1em .28em .04em}
+.brush::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--b,var(--orange));filter:url(#rough);
+  clip-path:polygon(0 12%,3% 2%,30% 5%,62% 0,97% 4%,100% 20%,98% 55%,100% 88%,96% 100%,60% 95%,28% 100%,2% 96%,0 70%,2% 40%)}
+.paper{position:absolute;left:40px;right:40px;top:176px;bottom:22px;background:var(--paper);filter:url(#rough2);border-radius:6px;}
+.head{position:absolute;left:56px;top:20px;right:56px;height:150px;display:flex;align-items:center;gap:30px}
+.logo{height:146px;width:146px;flex:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+h1{font-size:136px;white-space:nowrap;color:var(--h1)}
+h1 .brush{color:#fff;transform:rotate(-2deg);margin-left:.06em}
+.hr{margin-left:auto;text-align:right}.at{font-size:28px;letter-spacing:.08em;margin-top:8px;color:var(--foot)}.at b{font-weight:400;color:var(--footb)}.strap{font-size:38px;text-align:right;color:var(--ink);transform:rotate(2deg);--b:var(--yellow);padding:.22em .5em .14em}
+.cols{position:absolute;left:66px;right:60px;top:196px;height:530px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.52fr);gap:34px}
+.col{position:relative}
+.col+.col::before{content:"";position:absolute;left:-18px;top:10px;bottom:10px;border-left:3px dashed var(--dash)}
+.col h2{font-size:50px;color:#fff;transform:rotate(-1.5deg);transform-origin:left;white-space:nowrap}
+.col h2 .brush{padding:.14em .3em .06em}
+.col p{font-weight:600;font-size:21px;line-height:1.34;margin-top:18px;max-width:410px;color:var(--text)}
+.pic{position:absolute;filter:drop-shadow(0 18px 14px rgba(0,0,0,.45))}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+.note{z-index:3;left:-6px;bottom:150px;position:absolute;--b:var(--yellow);padding:.2em .4em .12em;font-size:32px;color:var(--ink);transform:rotate(-7deg);text-align:center;white-space:nowrap}
+.note svg{display:block;margin:2px auto 0;width:78%;height:14px;overflow:visible}
+.note path{fill:none;stroke:var(--teal);stroke-width:5;stroke-linecap:round}
+/* reputation */
+.rep p{max-width:none;font-size:22px;margin-top:12px}
+.wall{display:flex;flex-wrap:wrap;gap:12px 12px;margin-top:12px;align-items:center}
+.wall span{font-family:Anton;text-transform:uppercase;letter-spacing:.02em;line-height:1;padding:.2em .34em .12em;border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.35);white-space:nowrap}
+.s1{font-size:52px;background:#fff;color:var(--ink);transform:rotate(-2deg)}
+.s2{font-size:52px;background:var(--orange);color:#fff;transform:rotate(1.5deg)}
+.s3{font-size:52px;background:var(--ink);color:#fff;transform:rotate(-1deg);outline:3px solid #fff}
+.s4{font-size:40px;background:var(--yellow);color:var(--ink);transform:rotate(2deg)}
+.s5{font-size:40px;background:var(--teal);color:var(--ink);transform:rotate(-1.5deg)}
+.also{font-weight:700;font-size:21px;line-height:1.3;margin-top:16px;color:var(--text);max-width:440px}
+.also b{font-family:Anton;font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--orange);font-size:23px;margin-right:6px}
+.fifty{position:absolute;right:-16px;bottom:2px;text-align:center;transform:rotate(-4deg);width:212px;height:212px;border-radius:50%;background:var(--orange);color:#fff;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 0 rgba(0,0,0,.35);outline:5px dashed #fff;outline-offset:-14px}
+.fifty b{font-family:Anton;font-weight:400;font-size:100px;line-height:.86}
+.fifty span{font-family:Marker;font-size:21px;line-height:1;text-transform:uppercase;margin-top:4px}
+.foot{position:absolute;left:60px;right:60px;bottom:0;height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:var(--foot)}
+.foot b{color:var(--footb)}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="rough" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".04 .22" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+<filter id="rough2" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".02 .05" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="22"/></filter>
+</defs></svg>
+<main class="board">
+  <div class="paper"></div>
+  <header class="head">
+    <img class="logo" src="img3/logo.png" alt="Spudbae">
+    <h1 class="d">Why we’re <span class="brush">different</span></h1>
+    <div class="hr"><div class="strap m brush">Fresh food. Big flavour.<br>Made with love ♥</div><div class="at d">Find us <b>@spud.bae</b></div></div>
+  </header>
+
+  <section class="cols">
+    <article class="col"><h2 class="d"><span class="brush">Quality all round</span></h2>
+      <p>All our fillings and sauces are freshly homemade using the highest quality ingredients. We take pride in what we do and keep our standards high.</p>
+      <div class="note m brush">Freshly<br>homemade</div>
+      <div class="pic" style="width:372px;height:250px;right:-34px;bottom:-22px"><img src="img3/fresh.png" alt=""></div>
+</article>
+
+    <article class="col"><h2 class="d"><span class="brush" style="--b:var(--hb2)">Biodegradable</span><br><span class="brush" style="--b:var(--hb2);margin-top:-6px">packaging</span></h2>
+      <p>We take our packaging as seriously as our food and service. All of it is made from biodegradable materials. It looks great, stands out, and you can pop the lid back on to finish your spud later.</p>
+      <div class="note m brush" style="bottom:118px">Eat now.<br>Finish later.</div>
+      <div class="pic" style="width:292px;height:292px;right:-28px;bottom:-40px"><img src="img3/lidded.png" alt=""></div></article>
+
+    <article class="col"><h2 class="d"><span class="brush">Unreal taste</span></h2>
+      <p>We’ve mastered the art of the combo. From the herbs and spices to the blends and fusions, we bring out the best in every dish. Whatever spud you try, we reckon we’ve nailed it.</p>
+      <div class="note m brush" style="font-size:30px">Big flavour<br>in every spud</div>
+      <div class="pic" style="width:322px;height:325px;right:-50px;bottom:-46px"><img src="img3/pull.png" alt=""></div></article>
+
+    <article class="col rep"><h2 class="d"><span class="brush" style="--b:var(--hb2)">Great reputation</span></h2>
+      <p>We’ve catered for</p>
+      <div class="wall"><span class="s1">Baller League</span><span class="s2">Sidemen</span><span class="s3">KSI</span><span class="s2">Arsenal</span><span class="s1">Goals</span><span class="s4">Bromley FC</span><span class="s5">Cray Wanderers</span><span class="s4">Universities</span></div>
+      <div class="also"><b>Find us at</b>fireworks shows, festivals, Christmas light switch-ons, markets, private bookings and pop-ups.</div>
+      <div class="fifty"><b>50+</b><span>towns and<br>counting</span></div></article>
+  </section>
+</main></body></html>
