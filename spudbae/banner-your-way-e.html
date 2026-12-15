@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=2250">
+<title>Spudbae — Your Spud, Your Way banner 75 × 25 cm (panels)</title>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:block}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:Marker;src:url(fonts/marker.woff2) format("woff2");font-display:block}
+:root{--teal:#22bfc2;--cream:#f4eedf;--or:#ff7a1a;--yellow:#ffe14a;--ink:#0e1112;--mute:#b9c2c0;--b2:#12a3a6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--cream)}
+.board{width:2250px;height:750px;position:relative;overflow:hidden;background:radial-gradient(1100px 520px at 12% 0%,#16302f 0%,transparent 70%),#0e1112}
+.d{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:.94;letter-spacing:.012em}
+.m{font-family:Marker,cursive;text-transform:uppercase;line-height:1.02}
+.brush{display:inline-block;position:relative;z-index:0;padding:.1em .28em .04em}
+.brush::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--b,var(--or));filter:url(#rough);
+  clip-path:polygon(0 12%,3% 2%,30% 5%,62% 0,97% 4%,100% 20%,98% 55%,100% 88%,96% 100%,60% 95%,28% 100%,2% 96%,0 70%,2% 40%)}
+.pic{filter:drop-shadow(0 14px 12px rgba(0,0,0,.5));flex:none}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+.num{font-style:normal;flex:none;width:44px;height:44px;border-radius:50%;background:var(--yellow);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:27px;padding-top:2px;transform:rotate(-7deg);box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.row{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;line-height:1.12}
+.row small{display:block;font-weight:500;font-size:15px;opacity:.75}
+.star{flex:none;border-radius:50%;background:var(--or);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:24px;margin:4px}
+
+.side{position:absolute;left:0;top:0;bottom:0;width:500px;padding:28px 0 0 48px}
+.side .logo{width:116px;height:116px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.side h1{font-size:118px;margin-top:12px;line-height:.9}
+.side h1 .brush{color:#fff;font-size:84px;transform:rotate(-3deg);margin:8px 0 0 -10px}
+.side .strap{font-size:29px;margin-top:22px;transform:rotate(-2deg);transform-origin:left;color:var(--yellow)}
+.side .at{position:absolute;left:48px;bottom:24px;font-size:27px;letter-spacing:.08em;color:#9aa5a4}
+.side .at b{font-weight:400;color:var(--teal)}
+.pan{position:absolute;top:0;bottom:0;width:446px;padding:24px 20px 0 44px;color:var(--pt);z-index:0}
+.pan::before{content:"";position:absolute;top:-20px;bottom:-20px;left:0;right:-90px;background:var(--pb);transform:skewX(-7deg);transform-origin:top left;z-index:-1;box-shadow:-10px 0 0 var(--edge)}
+.blk{position:relative}
+.blk h2{display:flex;align-items:center;gap:10px;font-size:38px;white-space:nowrap;color:var(--ph)}
+.blk .note{font-weight:600;font-size:18px;line-height:1.28;margin-top:10px;max-width:170px}
+.rows{display:flex;flex-direction:column}
+.two{display:flex;gap:10px}
+.fig{position:absolute;text-align:center;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="rough" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".04 .22" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="12"/></filter></defs></svg>
+<main class="board">
+
+<aside class="side">
+  <img class="logo" src="img3/logo.png" alt="Spudbae">
+  <h1 class="d">Your<br>spud,<br><span class="brush">your way</span></h1>
+  <div class="strap m">Freshly baked,<br>fully loaded #GOAT</div>
+  <div class="at d">Tag us <b>@spud.bae</b></div>
+</aside>
+<article class="pan" style="left:486px;--pb:#1a2021;--pt:#f4eedf;--ph:#22bfc2;--edge:#22bfc2">
+  <div class="blk"><h2 class="d"><i class="num">1</i>The base</h2><p class="note">A fluffy baked jacket potato</p><div class="pic" style="width:262px;height:262px;position:absolute;left:138px;top:50px"><img src="img3/potato.png" alt=""></div></div>
+  <div class="blk" style="margin:236px 0 0 -52px"><h2 class="d"><i class="num">2</i>Season it</h2><p class="note">Sea salt and crushed black peppercorn</p><div class="pic" style="width:240px;height:240px;position:absolute;left:140px;top:56px"><img src="img3/saltpep.png" alt=""></div></div>
+</article>
+<article class="pan" style="left:932px;--pb:#22bfc2;--pt:#0e1112;--ph:#0e1112;--edge:#0e1112">
+  <div class="blk"><h2 class="d"><i class="num" style="background:#0e1112;color:#ffe14a">3</i>Add butter</h2><p class="note">Plain or garlic, made from real butter</p><div class="pic" style="width:146px;height:146px;position:absolute;left:104px;top:92px"><img src="img3/butter.png" alt=""></div><div class="pic" style="width:146px;height:146px;position:absolute;left:222px;top:112px"><img src="img3/garlicbutter.png" alt=""></div><div class="fig" style="left:154px;top:244px">Plain</div><div class="fig" style="left:268px;top:264px">Garlic</div></div>
+  <div class="blk" style="margin:236px 0 0 -52px"><h2 class="d"><i class="num" style="background:#0e1112;color:#ffe14a">4</i>Add cheese</h2><p class="note">Cheddar and mozzarella mix. No cheese? Just say.</p><div class="pic" style="width:236px;height:236px;position:absolute;left:150px;top:60px"><img src="img3/cheese.png" alt=""></div></div>
+</article>
+<article class="pan" style="left:1378px;--pb:#1a2021;--pt:#f4eedf;--ph:#ff7a1a;--edge:#0e1112">
+  <div class="blk"><h2 class="d"><i class="num">5</i>Choose a filling</h2>
+  <div class="rows" style="margin-top:16px"><div style="margin-left:-0px"><div class="row"><div class="pic" style="width:98px;height:98px;"><img src="img3/beans.png" alt=""></div><span>Beans</span></div></div><div style="margin-left:-12px"><div class="row"><div class="pic" style="width:98px;height:98px;"><img src="img3/tuna.png" alt=""></div><span>Tuna</span></div></div><div style="margin-left:-24px"><div class="row"><div class="pic" style="width:98px;height:98px;"><img src="img3/coleslaw.png" alt=""></div><span>Homemade coleslaw</span></div></div><div style="margin-left:-36px"><div class="row"><div class="pic" style="width:98px;height:98px;"><img src="img3/chilli.png" alt=""></div><span>Chilli con carne</span></div></div><div style="margin-left:-48px"><div class="row"><div class="pic" style="width:98px;height:98px;"><img src="img3/jerk.png" alt=""></div><span>Pulled jerk chicken</span></div></div><div style="margin-left:-60px"><div class="row"><div class="star" style="width:88px;height:88px">★</div><span>Today’s specials</span></div></div></div></div>
+</article>
+<article class="pan" style="left:1824px;width:430px;--pb:#ff7a1a;--pt:#0e1112;--ph:#fff;--edge:#0e1112">
+  <div class="blk"><h2 class="d"><i class="num" style="background:#0e1112;color:#ffe14a">6</i>Add extras</h2>
+  <div class="rows" style="margin-top:12px;gap:2px"><div style="margin-left:-0px"><div class="row"><div class="pic" style="width:88px;height:88px;"><img src="img3/onions.png" alt=""></div><span>Crispy onions</span></div></div><div style="margin-left:-9px"><div class="row"><div class="pic" style="width:88px;height:88px;"><img src="img3/sweetcorn.png" alt=""></div><span>Sweetcorn</span></div></div><div style="margin-left:-18px"><div class="row"><div class="pic" style="width:88px;height:88px;"><img src="img3/jalapenos.png" alt=""></div><span>Jalapeños</span></div></div></div></div>
+  <div class="blk" style="margin:26px 0 0 -44px"><h2 class="d"><i class="num" style="background:#0e1112;color:#ffe14a">7</i>Top it off</h2>
+  <div class="rows" style="margin-top:12px;gap:2px"><div style="margin-left:-0px"><div class="row"><div class="pic" style="width:88px;height:88px;"><img src="img3/baesauce.png" alt=""></div><span>Bae sauce<small>Spicy chipotle</small></span></div></div><div style="margin-left:-9px"><div class="row"><div class="pic" style="width:88px;height:88px;"><img src="img3/scotch.png" alt=""></div><span>Scotch bonnet sauce</span></div></div><div style="margin-left:-18px"><div class="row"><div class="pic" style="width:88px;height:88px;"><img src="img3/garlicmayo.png" alt=""></div><span>Garlic mayo</span></div></div></div></div>
+</article>
+
+</main></body></html>
