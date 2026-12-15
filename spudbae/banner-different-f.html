@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=2250">
+<title>Spudbae — Why We're Different banner 75 × 25 cm (hero bright)</title>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:block}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:Marker;src:url(fonts/marker.woff2) format("woff2");font-display:block}
+:root{--teal:#22bfc2;--cream:#f4eedf;--orange:#ff7a1a;--yellow:#ffe14a;--ink:#0e1112;--bg:#22c4c7;--text:#0e1112;--h1:#0e1112;--hb2:#0e1112;--foot:#0e1112;--footb:#fff;--r1:#fbf8f0;--r2:#22c4c7;--band:#fbf8f0;--star:#ff7a1a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{font-family:Archivo,system-ui,sans-serif}
+.board{width:2250px;height:750px;position:relative;overflow:hidden;background:var(--bg)}
+.d{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:.94;letter-spacing:.012em}
+.m{font-family:Marker,cursive;text-transform:uppercase;line-height:1.02}
+.brush{display:inline-block;position:relative;z-index:0;padding:.1em .28em .04em}
+.brush::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--b,var(--orange));filter:url(#rough);
+  clip-path:polygon(0 12%,3% 2%,30% 5%,62% 0,97% 4%,100% 20%,98% 55%,100% 88%,96% 100%,60% 95%,28% 100%,2% 96%,0 70%,2% 40%)}
+.pic{position:absolute;filter:drop-shadow(0 18px 14px rgba(0,0,0,.45))}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+.chip{font-family:Anton;text-transform:uppercase;letter-spacing:.02em;line-height:1;padding:.2em .34em .12em;border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.35);white-space:nowrap;display:inline-block}
+.fifty{position:absolute;text-align:center;transform:rotate(-4deg);border-radius:50%;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 0 rgba(0,0,0,.35);outline:5px dashed var(--fo,#fff);outline-offset:-14px}
+.fifty b{font-family:Anton;font-weight:400;line-height:.86}
+.fifty span{font-family:Marker;line-height:1;text-transform:uppercase;margin-top:4px}
+
+.board{color:var(--text)}
+.head{position:absolute;left:50px;top:18px;right:50px;height:140px;display:flex;align-items:center;gap:26px}
+.logo{height:132px;width:132px;flex:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+h1{font-size:122px;white-space:nowrap;color:var(--h1)}
+h1 .brush{color:#fff;transform:rotate(-2deg);margin-left:.06em}
+.hr{margin-left:auto;text-align:right}
+.strap{font-size:34px;color:var(--ink);transform:rotate(2deg);--b:var(--yellow);padding:.22em .5em .14em}
+.at{font-size:26px;letter-spacing:.08em;margin-top:8px;color:var(--foot)}.at b{font-weight:400;color:var(--footb)}
+.burst{position:absolute;left:1125px;top:470px;width:860px;height:860px;margin:-430px 0 0 -430px;border-radius:50%;
+  background:repeating-conic-gradient(var(--r1) 0 9deg,var(--r2) 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.pt{position:absolute;top:186px;width:344px}
+.pt h2{font-size:46px;color:#fff;transform:rotate(-1.5deg);transform-origin:left;white-space:nowrap;line-height:1.02}
+.pt h2 .brush{padding:.14em .3em .06em}
+.pt p{font-weight:600;font-size:19.5px;line-height:1.34;margin-top:14px}
+.note{position:absolute;z-index:3;--b:var(--yellow);padding:.2em .4em .12em;font-size:28px;color:var(--ink);transform:rotate(-7deg);text-align:center;white-space:nowrap}
+.band{position:absolute;left:-30px;right:-30px;bottom:14px;height:86px;background:var(--band);transform:rotate(-1.2deg);display:flex;align-items:center;justify-content:center;gap:20px;box-shadow:0 8px 0 rgba(0,0,0,.35);z-index:5;padding:6px 60px 0;font-family:Anton;text-transform:uppercase;font-size:41px;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.band i{font-style:normal;font-family:Marker;font-size:27px;background:var(--ink);color:var(--yellow);padding:.3em .5em .2em;border-radius:6px;transform:rotate(-3deg)}
+.band s{text-decoration:none;color:var(--star);font-size:28px}
+.also{font-weight:700;font-size:19.5px;line-height:1.32;margin-top:12px}
+.also b{font-family:Anton;font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:#fff;font-size:21px;margin-right:6px}
+.arrow{position:absolute;z-index:4;fill:none;stroke:var(--yellow);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="rough" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".04 .22" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+</defs></svg>
+<main class="board">
+
+<div class="burst"></div>
+<header class="head">
+  <img class="logo" src="img3/logo.png" alt="Spudbae">
+  <h1 class="d">Why we’re <span class="brush">different</span></h1>
+  <div class="hr"><div class="strap m brush">Fresh food. Big flavour.<br>Made with love ♥</div><div class="at d">Find us <b>@spud.bae</b></div></div>
+</header>
+<article class="pt" style="left:56px"><h2 class="d"><span class="brush">Quality all round</span></h2><p>All our fillings and sauces are freshly homemade using the highest quality ingredients. We take pride in what we do and keep our standards high.</p>
+  <div class="note m brush" style="left:-4px;top:300px">Freshly<br>homemade</div>
+  <div class="pic" style="width:258px;height:174px;left:128px;top:258px"><img src="img3/fresh.png" alt=""></div></article>
+<article class="pt" style="left:446px"><h2 class="d"><span class="brush" style="--b:var(--hb2)">Biodegradable</span><br><span class="brush" style="--b:var(--hb2);margin-top:-6px">packaging</span></h2><p>We take our packaging as seriously as our food and service. All of it is made from biodegradable materials. It looks great, stands out, and you can pop the lid back on to finish your spud later.</p>
+  <div class="pic" style="width:190px;height:190px;left:196px;top:262px"><img src="img3/lidded.png" alt=""></div>
+  <div class="note m brush" style="left:0;top:330px;font-size:25px">Eat now.<br>Finish later.</div></article>
+<div class="pic" style="width:560px;height:564px;left:850px;top:150px;z-index:2"><img src="img3/pull.png" alt=""></div>
+<article class="pt" style="left:1440px;width:330px"><h2 class="d"><span class="brush">Unreal taste</span></h2><p>We’ve mastered the art of the combo. From the herbs and spices to the blends and fusions, we bring out the best in every dish. Whatever spud you try, we reckon we’ve nailed it.</p>
+  <div class="note m brush" style="left:6px;top:292px">Big flavour<br>in every spud</div></article>
+<svg class="arrow" style="left:1352px;top:330px" width="90" height="70" viewBox="0 0 90 70"><path d="M86 8 C50 4 26 22 10 52"/><path d="M4 28 L9 54 L34 44"/></svg>
+<article class="pt" style="left:1812px;width:390px"><h2 class="d"><span class="brush" style="--b:var(--hb2)">Great reputation</span></h2>
+  <p>We’ve catered for big names, football clubs and universities, and we’re proud of it.</p>
+  <div class="also"><b>Find us at</b>fireworks shows, festivals, Christmas light switch-ons, markets, private bookings and pop-ups.</div>
+  <div class="fifty" style="right:-8px;top:262px;width:178px;height:178px;background:var(--orange);color:#fff"><b style="font-size:84px">50+</b><span style="font-size:17px">towns and<br>counting</span></div></article>
+<div class="band"><i>We’ve catered for</i>Baller League<s>★</s>Sidemen<s>★</s>KSI<s>★</s>Arsenal<s>★</s>Goals<s>★</s>Bromley FC<s>★</s>Cray Wanderers<s>★</s>Universities</div>
+
+</main></body></html>
