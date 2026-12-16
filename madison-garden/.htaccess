@@ -1,0 +1,7 @@
+# Always re-check the page itself so updates show immediately
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+DirectoryIndex index.html
