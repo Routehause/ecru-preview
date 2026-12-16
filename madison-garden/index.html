@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Madison Garden Estate — Chevron Drive, Lekki | Giselle Homes</title>
 <meta name="description" content="Madison Garden Estate: 648 sqm residential plots on Governor's Consent title, off Chevron Drive, Lekki Peninsula, Lagos. A gated estate by Giselle Homes.">
-<meta name="claude:search" content="Madison Garden Estate website redesign concept: Lekki land estate by Giselle Homes with cinematic video, land-to-estate slider, masterplan, pricing and enquiry.">
 <meta name="theme-color" content="#0a0f16">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Madison Garden Estate — From land to legacy">
@@ -259,32 +258,60 @@ ol,ul{padding:0;list-style:none}
   .arr__c{grid-template-columns:1fr;padding-top:8px}
   .dial{padding-top:34px}
 }
-.proof{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px);align-items:end}
-.proof__a{grid-column:1/6}.proof__b{grid-column:6/10}.proof__t{grid-column:10/13;padding-bottom:8px}
-.proof .frame{aspect-ratio:876/951}
-.proof__b .frame{aspect-ratio:4/5}
-.proof figcaption{margin-top:14px;font-size:.86rem;color:var(--mist)}
-.proof figcaption b{display:block;color:#fff;font-weight:600;font-size:.95rem}
-.proof__t p{color:var(--mist);font-size:.98rem}
-.proof__t .h3{margin-bottom:16px}
-@media (max-width:900px){.proof__a{grid-column:1/8}.proof__b{grid-column:8/13}.proof__t{grid-column:1/13;order:-1}}
-@media (max-width:560px){.proof__a,.proof__b{grid-column:1/13}}
+.fly{position:relative;height:270vh;background:var(--night);color:#f1f3ef}
+.fly__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.fly__pin::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 50%,rgba(230,185,111,.09),transparent 70%)}
+.fly__t{position:relative;z-index:4}
+.fly__t>*{max-width:min(34vw,470px)}
+.fly__t .h2{margin:26px 0 24px;font-size:clamp(2.4rem,4.6vw,4.4rem)}
+.fly__hint{display:flex;align-items:center;gap:12px;margin-top:34px;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
+.fly__hint i{width:1px;height:34px;background:linear-gradient(var(--lamp),transparent)}
+.fly__p{position:absolute;top:0;margin:0;will-change:transform;z-index:2}
+.fly__m{overflow:hidden;border-radius:2px;background:var(--night-3);box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.fly__m img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.12));will-change:transform}
+.fly__p .tag{left:12px;top:12px;bottom:auto}
+.fly__p figcaption{margin-top:12px;font-size:.84rem;color:var(--mist)}
+.fly__p figcaption b{display:block;color:#fff;font-weight:600;font-size:.94rem}
+.fly__p1{left:43vw;width:min(39vh,23vw)}.fly__p1 .fly__m{aspect-ratio:810/963}
+.fly__p2{right:4vw;width:min(37vh,22vw)}.fly__p2 .fly__m{aspect-ratio:876/951}
+.fly__p3{left:45vw;width:min(50vh,27vw);z-index:3}.fly__p3 .fly__m{aspect-ratio:16/9}
+@media (max-width:900px){
+  .fly{height:auto;padding-block:clamp(64px,12vw,104px)}
+  .fly__pin{position:static;height:auto;overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:var(--wrap);margin-inline:auto}
+  .fly__pin::before{display:none}
+  .fly__t{grid-column:1/3;width:auto;margin-bottom:22px}.fly__t>*{max-width:none}
+  .fly__hint{display:none}
+  .fly__p{position:relative;left:auto;right:auto;width:auto;transform:none!important}
+  .fly__p2{margin-top:44px}
+  .fly__p3{grid-column:1/3;margin-top:10px}
+  .fly__m img{transform:none}
+}
 
 /* location */
-.loc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,6vw,104px);align-items:start}
-.loc__list{counter-reset:l;border-top:1px solid var(--ink)}
-.loc__list li{counter-increment:l;display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:8px;padding:22px 0;border-bottom:1px solid var(--line-l);transition:padding .4s var(--ease),background .4s}
-.loc__list li:hover{padding-left:14px;background:var(--paper-2)}
-.loc__list li::before{content:"0" counter(l);font-family:var(--serif);font-style:italic;color:var(--lamp-ink);font-size:1.1rem}
-.loc__list b{font-family:var(--serif);font-weight:400;font-size:clamp(1.35rem,2.2vw,1.9rem);line-height:1.15}
-.loc__list span{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
-.loc__vis{position:sticky;top:100px}
-.loc__vis .frame{aspect-ratio:3/2}
-.loc__card{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 24px;background:var(--white);border:1px solid var(--line-l);border-radius:2px}
-.loc__card p{font-size:.92rem;color:var(--ink-2)}
-.loc__card b{display:block;color:var(--ink);font-family:var(--serif);font-weight:400;font-size:1.35rem}
-.loc__note{margin-top:22px;font-size:.84rem;color:var(--ink-2)}
-@media (max-width:900px){.loc{grid-template-columns:1fr}.loc__vis{position:static;order:-1}}
+.locx{position:relative;overflow:hidden;background:var(--night);color:#f1f3ef;min-height:100vh;display:flex;align-items:center;padding-block:clamp(88px,11vw,160px)}
+.locx__bg{position:absolute;inset:-12% 0}
+.locx__bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:translate3d(0,var(--y,0),0) scale(var(--s,1.06));will-change:transform}
+.locx::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,15,22,.94) 0,rgba(10,15,22,.82) 34%,rgba(10,15,22,.28) 68%,rgba(10,15,22,.12) 100%),linear-gradient(180deg,rgba(10,15,22,.5),rgba(10,15,22,0) 22%,rgba(10,15,22,0) 70%,rgba(10,15,22,.72))}
+.locx .tag{z-index:3;top:clamp(84px,9vw,112px);bottom:auto}
+.locx__c{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,104px);align-items:end}
+.locx__main .h2{margin:26px 0 24px;max-width:13ch}
+.loc__list{counter-reset:l;border-top:1px solid rgba(255,255,255,.34);margin-top:clamp(30px,4vw,52px);max-width:640px}
+.loc__list li{counter-increment:l;display:grid;grid-template-columns:52px 1fr auto;align-items:baseline;gap:8px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.16);transition:padding .4s var(--ease),background .4s}
+.loc__list li:hover{padding-left:14px;background:rgba(255,255,255,.06)}
+.loc__list li::before{content:"0" counter(l);font-family:var(--serif);font-style:italic;color:var(--lamp);font-size:1.1rem}
+.loc__list b{font-family:var(--serif);font-weight:400;font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.15}
+.loc__list span{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.loc__card{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:26px 26px 28px;background:rgba(10,15,22,.58);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:2px}
+.loc__card p{font-size:.92rem;color:var(--mist)}
+.loc__card b{display:block;color:#fff;font-family:var(--serif);font-weight:400;font-size:1.45rem;margin-bottom:6px}
+.loc__note{margin-top:18px;font-size:.84rem;color:#dfe4e8;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+@media (max-width:900px){
+  .locx{min-height:0;padding-top:46vh;padding-bottom:64px;align-items:flex-end}
+  .locx__bg{inset:0 0 auto 0;height:62vh}
+  .locx::before{background:linear-gradient(180deg,rgba(10,15,22,.35) 0,rgba(10,15,22,0) 14vh,rgba(10,15,22,.0) 26vh,var(--night) 56vh)}
+  .locx__c{grid-template-columns:1fr}
+  .loc__list li{grid-template-columns:40px 1fr}.loc__list span{grid-column:2}
+}
 
 /* masterplan */
 .mp__hero{aspect-ratio:21/9;margin-bottom:clamp(40px,6vw,80px)}
@@ -352,9 +379,9 @@ ol,ul{padding:0;list-style:none}
 .gal figcaption i{font-family:var(--serif);color:var(--lamp);font-size:1rem}
 /* desktop: vertical scroll moves the strip sideways */
 .galpin.is-pinned{position:relative}
-.galpin.is-pinned .galstick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:60px}
+.galpin.is-pinned .galstick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:72px}
 .galpin.is-pinned .gal{overflow:visible;scroll-snap-type:none;will-change:transform}
-.galpin.is-pinned .gal figure{height:min(54vh,560px)}
+.galpin.is-pinned .gal figure{height:min(64vh,700px)}
 .galpin.is-pinned .gal__nav{display:none}
 .galpin.is-pinned .gal__head{margin-bottom:clamp(20px,3vh,40px)}
 .galpin.is-pinned .gal__head .h2{font-size:clamp(2.2rem,4.4vw,4rem)}
@@ -589,24 +616,16 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
 
 <main>
 
-<!-- 01 address -->
-<section class="sec sec--paper">
-  <div class="wrap addr">
-    <div class="addr__txt">
-      <p class="eyebrow rv">The address</p>
-      <h2 class="h2 rv">Land on Chevron Drive does not come up <em>twice.</em></h2>
-      <p class="lede rv">Madison Garden Estate sits off Chevron Drive, within the Ajiran Village excision in Eti-Osa — a parcel surrounded on every side by neighbourhoods that are already built, already lived in, and already valued.</p>
-      <p class="lede rv">What you see in the photograph is the site as it stands today. Everything after this section is what it is planned to become.</p>
-      <ul class="addr__list rv">
-        <li><span>Developer</span><b>Giselle Homes Ltd</b></li>
-        <li><span>Title</span><b>Governor’s Consent</b></li>
-        <li><span>Use</span><b>Residential, with marked commercial plot</b></li>
-        <li><span>Local government</span><b>Eti-Osa, Lagos State</b></li>
-      </ul>
-    </div>
-    <div class="addr__vis">
-      <figure class="frame addr__fig rv"><img src="img/aerial-real.jpg" alt="Drone photograph of the Madison Garden Estate site, a green parcel surrounded by built-up Lekki estates" loading="lazy"><span class="tag tag--real tag--top">Real site · drone photograph</span></figure>
-      <figure class="frame addr__fig2 rv" style="--d:.2s"><img src="img/aerial-real-3.jpg" alt="Second drone view across the site towards the lagoon" loading="lazy"></figure>
+<!-- tour -->
+<section class="tour dark">
+  <video data-src="video/aerial-drift.mp4" poster="img/drift-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="wrap tour__c">
+    <p class="eyebrow rv">Before you visit</p>
+    <h2 class="h2 rv">Walk it from <em>wherever you are.</em></h2>
+    <p class="lede rv" style="color:#dfe4e8">Buying from abroad, or short on time? Take the 3D tour and watch the estate film, then book a visit when you are ready.</p>
+    <div class="tour__cta rv">
+      <a class="btn btn--lamp" href="https://my.matterport.com/show/?m=zEWsxhZpGba" target="_blank" rel="noopener">Open the 3D tour</a>
+      <a class="btn btn--ghost" href="https://youtu.be/L_zLumkLM0Y" target="_blank" rel="noopener">Watch the film</a>
     </div>
   </div>
 </section>
@@ -653,34 +672,41 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
     <span id="dialB">Dusk</span>
   </div>
 </section>
-<section class="sec sec--night dark" style="padding-top:clamp(56px,7vw,104px)">
-  <div class="wrap proof">
-    <figure class="proof__a">
-      <div class="frame rv"><img src="img/gate-real.jpg" alt="Photograph of the built Madison Garden Estate gatehouse" loading="lazy"><span class="tag tag--real">Real site · built</span></div>
-      <figcaption><b>On site today</b>The gatehouse as photographed.</figcaption>
-    </figure>
-    <figure class="proof__b">
-      <div class="frame rv" style="--d:.15s"><img src="img/site-real.jpg" alt="Drone photograph looking over the gatehouse into the site" loading="lazy"><span class="tag tag--real">Real site</span></div>
+<section class="fly dark" id="proof">
+  <div class="fly__pin">
+    <div class="wrap fly__t">
+      <p class="eyebrow rv">On the ground</p>
+      <h2 class="h2 rv">Proof before <em>promises.</em></h2>
+      <p class="lede rv">Every image on this page is labelled. Real photographs say so. Visualisations say so. You always know which one you are looking at.</p>
+      <p class="fly__hint rv" aria-hidden="true"><i></i>Three photographs, taken on site</p>
+    </div>
+    <figure class="fly__p fly__p1" data-a="74" data-b="-6">
+      <div class="fly__m"><img src="img/site-real.jpg" alt="Drone photograph looking over the gatehouse into the site" loading="lazy"></div>
+      <span class="tag tag--real">Real site</span>
       <figcaption><b>From above</b>Gatehouse, perimeter wall and access road.</figcaption>
     </figure>
-    <div class="proof__t">
-      <h3 class="h3 rv">Proof before <em>promises.</em></h3>
-      <p class="rv">Every image on this page is labelled. Real photographs say so. Visualisations say so. You always know which one you are looking at.</p>
-    </div>
+    <figure class="fly__p fly__p2" data-a="128" data-b="13">
+      <div class="fly__m"><img src="img/gate-real.jpg" alt="Photograph of the built Madison Garden Estate gatehouse" loading="lazy"></div>
+      <span class="tag tag--real">Real site · built</span>
+      <figcaption><b>On site today</b>The gatehouse as photographed.</figcaption>
+    </figure>
+    <figure class="fly__p fly__p3" data-a="186" data-b="57">
+      <div class="fly__m"><img src="img/aerial-real-2.jpg" alt="Drone photograph of the site with neighbouring estates beyond" loading="lazy"></div>
+      <span class="tag tag--real">Real site · drone photograph</span>
+      <figcaption><b>The whole parcel</b>The land with its neighbours on every side.</figcaption>
+    </figure>
   </div>
 </section>
 
 <!-- 04 location -->
-<section class="sec sec--paper" id="location">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <p class="eyebrow rv">Location</p>
-        <h2 class="h2 rv">Your neighbours are already <em>household names.</em></h2>
-      </div>
+<section class="locx dark" id="location">
+  <div class="locx__bg" aria-hidden="true"><img id="locImg" src="img/land-today.jpg" alt="" loading="lazy"></div>
+  <span class="tag tag--real tag--tr">Real site · drone photograph</span>
+  <div class="wrap locx__c">
+    <div class="locx__main">
+      <p class="eyebrow rv">Location</p>
+      <h2 class="h2 rv">Your neighbours are already <em>household names.</em></h2>
       <p class="lede rv">The estate is set among Lekki’s established landmarks — workplaces, shopping and long-settled residential estates along the Chevron Drive corridor.</p>
-    </div>
-    <div class="loc">
       <ol class="loc__list rv">
         <li><b>Chevron Nigeria Limited HQ</b><span>Corporate</span></li>
         <li><b>Atlantic Mall &amp; Entertainment Center</b><span>Retail · Leisure</span></li>
@@ -688,14 +714,13 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
         <li><b>Prince Ebeano Supermarket</b><span>Daily shopping</span></li>
         <li><b>Paradise Estate</b><span>Residential</span></li>
       </ol>
-      <div class="loc__vis">
-        <figure class="frame rv"><img src="img/aerial-real-2.jpg" alt="Drone photograph of the site with neighbouring estates beyond" loading="lazy"><span class="tag tag--real">Real site · drone photograph</span></figure>
-        <div class="loc__card rv">
-          <p><b>Chevron Drive, Lekki Peninsula</b>Off Chevron Drive, Ajiran Village excision, Eti-Osa L.G.A.</p>
-          <a class="btn btn--ink" href="https://www.google.com/maps?q=chevron+drive,+lagos" target="_blank" rel="noopener">Open in Maps</a>
-        </div>
-        <p class="loc__note rv">The best way to judge a location is to stand on it. Site visits run by appointment.</p>
+    </div>
+    <div class="locx__side">
+      <div class="loc__card rv">
+        <p><b>Chevron Drive, Lekki Peninsula</b>Off Chevron Drive, Ajiran Village excision, Eti-Osa L.G.A.</p>
+        <a class="btn btn--lamp" href="https://www.google.com/maps?q=chevron+drive,+lagos" target="_blank" rel="noopener">Open in Maps</a>
       </div>
+      <p class="loc__note rv">The best way to judge a location is to stand on it. Site visits run by appointment.</p>
     </div>
   </div>
 </section>
@@ -740,7 +765,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
 </section>
 
 <!-- 648 to scale -->
-<section class="sec sec--paper" id="scale">
+<section class="sec sec--paper" id="scale" style="padding-bottom:clamp(48px,6vw,88px)">
   <div class="wrap scale">
     <div>
       <p class="eyebrow rv">One plot, to scale</p>
@@ -790,7 +815,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
 </section>
 
 <!-- 06 vision -->
-<section class="sec sec--night dark" id="vision" style="padding-bottom:clamp(72px,9vw,128px)">
+<section class="sec sec--night dark" id="vision" style="padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(72px,9vw,128px)">
   <div class="galpin" id="galpin"><div class="galstick">
   <div class="wrap gal__head">
     <div>
@@ -886,16 +911,24 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
   </div>
 </section>
 
-<!-- tour -->
-<section class="tour dark">
-  <video data-src="video/aerial-drift.mp4" poster="img/drift-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <div class="wrap tour__c">
-    <p class="eyebrow rv">Before you visit</p>
-    <h2 class="h2 rv">Walk it from <em>wherever you are.</em></h2>
-    <p class="lede rv" style="color:#dfe4e8">Buying from abroad, or short on time? Take the 3D tour and watch the estate film, then book a visit when you are ready.</p>
-    <div class="tour__cta rv">
-      <a class="btn btn--lamp" href="https://my.matterport.com/show/?m=zEWsxhZpGba" target="_blank" rel="noopener">Open the 3D tour</a>
-      <a class="btn btn--ghost" href="https://youtu.be/L_zLumkLM0Y" target="_blank" rel="noopener">Watch the film</a>
+<!-- 01 address -->
+<section class="sec sec--paper">
+  <div class="wrap addr">
+    <div class="addr__txt">
+      <p class="eyebrow rv">The address</p>
+      <h2 class="h2 rv">Land on Chevron Drive does not come up <em>twice.</em></h2>
+      <p class="lede rv">Madison Garden Estate sits off Chevron Drive, within the Ajiran Village excision in Eti-Osa — a parcel surrounded on every side by neighbourhoods that are already built, already lived in, and already valued.</p>
+      <p class="lede rv">What you see in the photograph is the site as it stands today. The visualisations on this page show what it is planned to become.</p>
+      <ul class="addr__list rv">
+        <li><span>Developer</span><b>Giselle Homes Ltd</b></li>
+        <li><span>Title</span><b>Governor’s Consent</b></li>
+        <li><span>Use</span><b>Residential, with marked commercial plot</b></li>
+        <li><span>Local government</span><b>Eti-Osa, Lagos State</b></li>
+      </ul>
+    </div>
+    <div class="addr__vis">
+      <figure class="frame addr__fig rv"><img src="img/aerial-real.jpg" alt="Drone photograph of the Madison Garden Estate site, a green parcel surrounded by built-up Lekki estates" loading="lazy"><span class="tag tag--real tag--top">Real site · drone photograph</span></figure>
+      <figure class="frame addr__fig2 rv" style="--d:.2s"><img src="img/aerial-real-3.jpg" alt="Second drone view across the site towards the lagoon" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -936,7 +969,6 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
           <div class="frame"><img src="img/millicent.jpg" alt="Millicent Duru" loading="lazy"></div>
           <h3>Millicent Duru</h3><small>Principal consultant · Developer</small>
           <a href="https://wa.me/2348160272244" target="_blank" rel="noopener">+234 816 027 2244<span>WhatsApp</span></a>
-          <a href="tel:+2347079393931">+234 707 939 3931</a>
           <a href="tel:+2348023102481">+234 802 310 2481</a>
           <a href="tel:+2348037116499">+234 803 711 6499</a>
         </div>
@@ -964,7 +996,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
       </div>
       <button class="btn btn--lamp" type="submit">Continue on WhatsApp
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
-      <p class="form__fine" id="formFine">Nothing is sent until you press send in WhatsApp. Prefer to call? <a href="tel:+2347079393931">+234 707 939 3931</a></p>
+      <p class="form__fine" id="formFine">Nothing is sent until you press send in WhatsApp. Prefer to call? <a href="tel:+2348023102481">+234 802 310 2481</a></p>
     </form>
   </div>
 </section>
@@ -980,7 +1012,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
     </div>
     <div class="foot__legal">
       <p>Images marked “Illustrative” are computer-generated visualisations of the planned estate and of homes that may be built on it; final layout, designs, landscaping and amenities may vary. Images marked “Real site” are photographs of the land and gatehouse. Proposed amenities are subject to change. Prices are subject to periodic review. Nothing on this page is an offer or a contract.</p>
-      <p>© Giselle Homes Ltd. Concept preview — not yet live.</p>
+      <p>© Giselle Homes Ltd. All rights reserved.</p>
     </div>
   </div>
 </footer>
@@ -1047,8 +1079,8 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
 
   /* ---- frame sequences drawn to canvas, driven by scroll ---- */
   var small=matchMedia('(max-width: 820px)').matches;
-  function Seq(cv,dir,n){ this.cv=cv; this.ctx=cv.getContext('2d'); this.dir=dir; this.n=n; this.im=new Array(n); this.cur=0; this.target=0; this.drawn=-1; this.started=false; this.frac=1; }
-  Seq.prototype.size=function(){ var d=Math.min(devicePixelRatio||1,1.5), w=Math.round(this.cv.clientWidth*d), h=Math.round(this.cv.clientHeight*d); if(w&&h&&(this.cv.width!==w||this.cv.height!==h)){ this.cv.width=w; this.cv.height=h; this.drawn=-1; this.draw(); } };
+  function Seq(cv,dir,n){ this.cv=cv; this.ctx=cv.getContext('2d'); this.dir=dir; this.n=n; this.im=new Array(n); this.cur=0; this.target=0; this.drawn=-1; this.started=false; this.frac=1; this.dpr=1.5; }
+  Seq.prototype.size=function(){ var d=Math.min(devicePixelRatio||1,this.dpr), w=Math.round(this.cv.clientWidth*d), h=Math.round(this.cv.clientHeight*d); if(w&&h&&(this.cv.width!==w||this.cv.height!==h)){ this.cv.width=w; this.cv.height=h; this.drawn=-1; this.draw(); } };
   Seq.prototype.load=function(){
     if(this.started) return; this.started=true; var self=this, n=this.n, order=[0,n-1], seen={0:1}; seen[n-1]=1;
     [16,8,4,2,1].forEach(function(st){ for(var i=0;i<n;i+=st){ if(!seen[i]){ seen[i]=1; order.push(i); } } });
@@ -1067,8 +1099,8 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
     c.drawImage(im,(cw-w)/2,(H-h)/2,w,h); if(this.frac<1) c.restore(); this.drawn=i;
   };
   var drive=new Seq($('#driveCv'),'seq/drive'+(small?'-m':'')+'/',small?68:101),
-      build=new Seq($('#buildCv'),'seq/build'+(small?'-m':'')+'/',68),
-      seqs=[drive,build], running=false;
+      build=new Seq($('#buildCv'),'seq/build'+(small?'-m':(innerWidth*(devicePixelRatio||1)>=2300?'-hd':''))+'/',68),
+      seqs=[drive,build], running=false; build.dpr=small?3:2;
   function loop(){ var again=false;
     seqs.forEach(function(q){ var d=q.target-q.cur; if(Math.abs(d)>.05){ q.cur+= reduce? d : d*.2; again=true; } else q.cur=q.target; q.draw(); });
     if(again) requestAnimationFrame(loop); else running=false; }
@@ -1077,7 +1109,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
   function clamp(v){ return Math.min(1,Math.max(0,v)); }
 
   var heroPin=$('.hero__pin'), hero=$('#top'), heroText=$('#heroText'), heroFacts=$('#heroFacts'), heroEnd=$('#heroEnd'), heroShade=$('#heroShade');
-  var scene=$('#land'), chaps=$$('#chaps .chap'), rail=$$('#rail li'), buildBar=$('#buildBar'), buildTag=$('#buildTag'), buildFinal=$('#buildFinal'), chapOn=0;
+  var fly=$('#proof'), flyP=$$('.fly__p'), flyOn=!reduce&&matchMedia('(min-width: 901px)').matches, locx=$('#location'), locImg=$('#locImg'), buildCv=$('#buildCv'), scene=$('#land'), chaps=$$('#chaps .chap'), rail=$$('#rail li'), buildBar=$('#buildBar'), buildTag=$('#buildTag'), buildFinal=$('#buildFinal'), chapOn=0;
   function scenes(){
     var p=progOf(hero), out=clamp(p/.16);
     drive.target=p*(drive.n-1);
@@ -1088,10 +1120,13 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
     var b=progOf(scene);
     build.target=b*(build.n-1);
     buildBar.style.transform='scaleX('+b+')';
-    buildFinal.style.opacity=clamp((b-.93)/.06);
+    buildFinal.style.opacity=clamp((b-.9)/.07); buildCv.style.opacity=clamp(b/.035);
     var on=0; chaps.forEach(function(c,i){ if(b>=parseFloat(c.dataset.a)) on=i; });
     if(on!==chapOn){ chapOn=on; chaps.forEach(function(c,i){ c.classList.toggle('is-on',i===on); }); rail.forEach(function(l,i){ l.classList.toggle('is-on',i===on); });
       var real=on===0; buildTag.textContent=real?'Real site · drone photograph':'Illustrative build sequence'; buildTag.classList.toggle('tag--real',real); }
+    var fp=progOf(fly), vh=innerHeight/100;
+    if(flyOn) flyP.forEach(function(f){ var a=+f.dataset.a, z=+f.dataset.b, e=fp*fp*(3-2*fp); f.style.transform='translate3d(0,'+((a+(z-a)*e)*vh).toFixed(1)+'px,0)'; f.style.setProperty('--z',(1.16-.16*e).toFixed(3)); });
+    var lr=locx.getBoundingClientRect(); if(lr.bottom>0&&lr.top<innerHeight){ var lp=clamp((innerHeight-lr.top)/(innerHeight+lr.height)); locImg.style.setProperty('--y',((lp-.5)*-14).toFixed(2)+'%'); locImg.style.setProperty('--s',(1.04+lp*.1).toFixed(3)); }
     kick();
   }
   addEventListener('scroll',scenes,{passive:true});
@@ -1219,7 +1254,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
     if(f.note.value.trim()) lines.push('', f.note.value.trim());
     var url='https://wa.me/2348160272244?text='+encodeURIComponent(lines.join('\n'));
     var w=window.open(url,'_blank','noopener');
-    fine.innerHTML='WhatsApp should now be open with your message. If it did not open, message <a href="'+url+'" target="_blank" rel="noopener">+234 816 027 2244</a> or call +234 707 939 3931.';
+    fine.innerHTML='WhatsApp should now be open with your message. If it did not open, message <a href="'+url+'" target="_blank" rel="noopener">+234 816 027 2244</a> or call +234 802 310 2481.';
   });
 })();
 </script>
