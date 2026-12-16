@@ -28,18 +28,18 @@
   --green:#0e241d;
   --green-2:#16342a;
   /* light */
-  --paper:#eef0ea;
-  --paper-2:#e3e6dd;
-  --white:#fafbf7;
+  --paper:#f4f0e8;
+  --paper-2:#e9e3d7;
+  --white:#fbf9f4;
   /* ink */
   --ink:#0d141c;
-  --ink-2:#44505a;
+  --ink-2:#4a4f55;
   --mist:#aab4bd;
   --mist-2:#75818c;
   /* lamp light */
-  --lamp:#e6b96f;
-  --lamp-2:#c7964a;
-  --lamp-ink:#7a5416;
+  --lamp:#d6b680;
+  --lamp-2:#b08a52;
+  --lamp-ink:#7a6034;
   --line-d:rgba(255,255,255,.14);
   --line-l:rgba(13,20,28,.14);
   --serif:"Instrument Serif","Cormorant Garamond",Georgia,serif;
@@ -62,14 +62,14 @@ ol,ul{padding:0;list-style:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- type ---------- */
-.h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.4vw,3.2rem);line-height:1;letter-spacing:-.012em;text-wrap:balance}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.04;letter-spacing:-.008em;text-wrap:balance}
 .h2 em,.h3 em{font-style:italic;color:var(--lamp-2)}
 .dark .h2 em,.dark .h3 em{color:var(--lamp)}
 .h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.45rem,2.1vw,1.9rem);line-height:1.1}
-.eyebrow{display:flex;align-items:center;gap:14px;font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--lamp-ink)}
-.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.eyebrow{display:flex;align-items:center;gap:16px;font-size:.7rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--lamp-ink)}
+.eyebrow::before{content:"";width:44px;height:1px;background:currentColor}
 .dark .eyebrow{color:var(--lamp)}
-.lede{font-size:clamp(1rem,1.1vw,1.1rem);line-height:1.6;color:var(--ink-2);max-width:54ch;text-wrap:pretty}
+.lede{font-size:clamp(1rem,1.1vw,1.1rem);line-height:1.7;font-weight:350;color:var(--ink-2);max-width:54ch;text-wrap:pretty}
 .dark{color:#f1f3ef}
 .dark .lede{color:var(--mist)}
 .tag{position:absolute;z-index:3;left:14px;bottom:14px;padding:6px 10px 6px 9px;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(8,12,18,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:8px;border-radius:2px}
@@ -79,11 +79,11 @@ ol,ul{padding:0;list-style:none}
 .tag--top{bottom:auto;top:14px}
 
 /* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;border-radius:2px;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 32px;font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;border-radius:0;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease)}
 .btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
 .btn:hover svg{transform:translateX(4px)}
 .btn--lamp{background:var(--lamp);color:var(--night)}
-.btn--lamp:hover{background:#f3cd8b}
+.btn--lamp:hover{background:#e6cba0}
 .btn--ghost{border-color:rgba(255,255,255,.4);color:#fff}
 .btn--ghost:hover{background:#fff;color:var(--night);border-color:#fff}
 .btn--ink{background:var(--ink);color:#fff}
@@ -97,8 +97,8 @@ ol,ul{padding:0;list-style:none}
 /* ---------- curtain: two gate leaves ---------- */
 .curtain{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;animation:curtainEnd .01s linear 2.3s forwards}
 .curtain b{position:absolute;top:0;bottom:0;width:50.5%;background:var(--night)}
-.curtain b:first-child{left:0;border-right:1px solid rgba(230,185,111,.5);animation:leafL 1.1s var(--ease) 1.15s forwards}
-.curtain b:nth-child(2){right:0;border-left:1px solid rgba(230,185,111,.5);animation:leafR 1.1s var(--ease) 1.15s forwards}
+.curtain b:first-child{left:0;border-right:1px solid rgba(214,182,128,.5);animation:leafL 1.1s var(--ease) 1.15s forwards}
+.curtain b:nth-child(2){right:0;border-left:1px solid rgba(214,182,128,.5);animation:leafR 1.1s var(--ease) 1.15s forwards}
 .curtain span{position:relative;font-family:var(--serif);font-size:clamp(1.4rem,3vw,2.2rem);color:#fff;letter-spacing:.02em;animation:curtainT 1.25s var(--ease) both}
 .curtain i{font-style:italic;color:var(--lamp)}
 @keyframes leafL{to{transform:translateX(-101%)}}
@@ -116,10 +116,10 @@ ol,ul{padding:0;list-style:none}
 .brand b{font-family:var(--serif);font-weight:400;font-size:1.5rem;letter-spacing:.01em;white-space:nowrap}
 .brand small{margin-top:6px;font-size:.6rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--lamp)}
 .nav__links{display:flex;gap:clamp(16px,2.2vw,34px)}
-.nav__links a{font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;opacity:.82;position:relative;padding:8px 0}
+.nav__links a{font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;opacity:.82;position:relative;padding:8px 0}
 .nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--lamp);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
 .nav__links a:hover{opacity:1}.nav__links a:hover::after{transform:scaleX(1)}
-.nav .btn{min-height:44px;padding:0 20px;font-size:.74rem}
+.nav .btn{min-height:42px;padding:0 22px;font-size:.66rem}
 .burger{display:none;width:44px;height:44px;background:none;border:1px solid var(--line-d);border-radius:2px;cursor:pointer;position:relative}
 .burger::before,.burger::after{content:"";position:absolute;left:12px;right:12px;height:1px;background:#fff;transition:transform .3s var(--ease),top .3s}
 .burger::before{top:17px}.burger::after{top:25px}
@@ -246,8 +246,8 @@ ol,ul{padding:0;list-style:none}
 .dial input:active{cursor:grabbing}
 .dial input::-webkit-slider-runnable-track{height:44px;background:none}
 .dial input::-moz-range-track{height:44px;background:none}
-.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:5px;border-radius:50%;border:0;background:radial-gradient(circle,#fff 0 18%,var(--lamp) 22% 100%);box-shadow:0 0 0 8px rgba(230,185,111,.22),0 0 34px 6px rgba(230,185,111,.55)}
-.dial input::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:0;background:radial-gradient(circle,#fff 0 18%,var(--lamp) 22% 100%);box-shadow:0 0 0 8px rgba(230,185,111,.22),0 0 34px 6px rgba(230,185,111,.55)}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:5px;border-radius:50%;border:0;background:radial-gradient(circle,#fff 0 18%,var(--lamp) 22% 100%);box-shadow:0 0 0 8px rgba(214,182,128,.22),0 0 34px 6px rgba(214,182,128,.55)}
+.dial input::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:0;background:radial-gradient(circle,#fff 0 18%,var(--lamp) 22% 100%);box-shadow:0 0 0 8px rgba(214,182,128,.22),0 0 34px 6px rgba(214,182,128,.55)}
 .dial__h{position:absolute;left:calc(var(--t) * (100% - 34px) + 17px);top:-22px;transform:translateX(-50%);font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--lamp);white-space:nowrap;transition:opacity .4s}
 .dial.is-used .dial__h{opacity:0}
 @media (max-width:900px){
@@ -429,7 +429,7 @@ ol,ul{padding:0;list-style:none}
 /* ownership */
 .own{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,104px);align-items:start}
 .price{position:sticky;top:100px;background:var(--night);color:#fff;padding:clamp(26px,3.4vw,46px);border-radius:2px;overflow:hidden}
-.price::before,.form::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,100%) var(--my,0%),rgba(230,185,111,.2),transparent 65%);pointer-events:none}
+.price::before,.form::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,100%) var(--my,0%),rgba(214,182,128,.2),transparent 65%);pointer-events:none}
 .price>*{position:relative}
 .price small.k{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--lamp)}
 .price__n{font-family:var(--serif);font-size:clamp(2.6rem,4.6vw,4.3rem);line-height:1;margin:14px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -510,7 +510,7 @@ ol,ul{padding:0;list-style:none}
 .fl select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--lamp) 50%),linear-gradient(135deg,var(--lamp) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
 .fl select option{color:#111}
 .fl textarea{min-height:96px;resize:vertical}
-.fl input:focus,.fl select:focus,.fl textarea:focus{outline:0;border-color:var(--lamp);background:rgba(230,185,111,.06)}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:0;border-color:var(--lamp);background:rgba(214,182,128,.06)}
 .fl input::placeholder,.fl textarea::placeholder{color:var(--mist-2)}
 .form .btn{width:100%;margin-top:20px}
 .form__fine{margin-top:14px;font-size:.8rem;color:var(--mist-2)}
@@ -691,7 +691,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
     <div class="wrap fly__t">
       <p class="eyebrow rv">On the ground</p>
       <h2 class="h2 rv">Proof before <em>promises.</em></h2>
-      <p class="lede rv">Every image on this page is labelled. Real photographs say so. Visualisations say so. You always know which one you are looking at.</p>
+      <p class="lede rv">Photographs taken on the land are marked “Real site”. This is the ground as it stands today.</p>
       <p class="fly__hint rv" aria-hidden="true"><i></i>Three photographs, taken on site</p>
     </div>
     <figure class="fly__p fly__p1" data-a="74" data-b="-6">
@@ -798,16 +798,16 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
       <div class="scale__fig">
         <svg viewBox="0 0 400 236" role="img" aria-label="A 648 square metre plot drawn to scale with a comparison overlaid">
           <defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#0d141c" stroke-opacity=".07" stroke-width=".5"/></pattern></defs>
-          <rect x="20" y="20" width="360" height="180" fill="#e3e6dd"/><rect x="20" y="20" width="360" height="180" fill="url(#grid)"/>
+          <rect x="20" y="20" width="360" height="180" fill="#e9e3d7"/><rect x="20" y="20" width="360" height="180" fill="url(#grid)"/>
           <rect x="20" y="20" width="360" height="180" fill="none" stroke="#0d141c" stroke-width="1.2"/>
           <text x="20" y="222" font-family="Hanken Grotesk,sans-serif" font-size="8" letter-spacing="1.4" fill="#44505a">ONE PLOT · 648 SQM</text>
           <text x="380" y="222" text-anchor="end" font-family="Hanken Grotesk,sans-serif" font-size="8" letter-spacing="1.4" fill="#44505a">GRID = 1 M</text>
           <g data-o="tennis" class="is-on" fill="none" stroke="#7a5416" stroke-width="1.1">
-            <rect x="81.2" y="55.2" width="237.7" height="109.7" fill="#c7964a" fill-opacity=".28"/>
+            <rect x="81.2" y="55.2" width="237.7" height="109.7" fill="#b08a52" fill-opacity=".28"/>
             <path d="M81.2 68.9h237.7M81.2 151.2h237.7M200 55.2v109.7M136 68.9v82.3M264 68.9v82.3M136 110h128"/>
           </g>
           <g data-o="basket" fill="none" stroke="#7a5416" stroke-width="1.1">
-            <rect x="60" y="35" width="280" height="150" fill="#c7964a" fill-opacity=".28"/>
+            <rect x="60" y="35" width="280" height="150" fill="#b08a52" fill-opacity=".28"/>
             <path d="M200 35v150M60 85.5h58v49H60M340 85.5h-58v49h58"/><circle cx="200" cy="110" r="18"/>
             <path d="M118 92a18 18 0 0 1 0 36M282 92a18 18 0 0 0 0 36"/>
           </g>
@@ -817,7 +817,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
             <text x="288" y="114" text-anchor="middle" font-family="Instrument Serif,serif" font-size="15" fill="#fff" stroke="none">Home 2</text>
           </g>
           <g data-o="semi" stroke="#0d141c" stroke-width="1.1">
-            <rect x="92" y="44" width="216" height="110" fill="#0e241d" fill-opacity=".86"/><path d="M200 44v110" stroke="#e6b96f"/>
+            <rect x="92" y="44" width="216" height="110" fill="#0e241d" fill-opacity=".86"/><path d="M200 44v110" stroke="#d6b680"/>
             <text x="146" y="104" text-anchor="middle" font-family="Instrument Serif,serif" font-size="15" fill="#fff" stroke="none">Home 1</text>
             <text x="254" y="104" text-anchor="middle" font-family="Instrument Serif,serif" font-size="15" fill="#fff" stroke="none">Home 2</text>
           </g>
