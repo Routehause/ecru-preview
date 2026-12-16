@@ -260,14 +260,19 @@ ol,ul{padding:0;list-style:none}
 }
 .fly{position:relative;height:270vh;background:var(--night);color:#f1f3ef}
 .fly__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
-.fly__pin::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 50%,rgba(230,185,111,.09),transparent 70%)}
+.fly__bg{position:absolute;inset:0;overflow:hidden}
+.fly__bg img{width:100%;height:100%;object-fit:cover;transform-origin:50% 55%;animation:drone 30s ease-in-out infinite alternate;will-change:transform}
+@keyframes drone{0%{transform:scale(1.42) translate3d(-5%,1%,0)}55%{transform:scale(1.42) translate3d(5%,-1%,0)}100%{transform:scale(1.06) translate3d(0,0,0)}}
+.fly__pin::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,15,22,.9) 0,rgba(10,15,22,.72) 36%,rgba(10,15,22,.3) 70%,rgba(10,15,22,.22) 100%),linear-gradient(180deg,rgba(10,15,22,.55),rgba(10,15,22,0) 24%,rgba(10,15,22,0) 72%,rgba(10,15,22,.7))}
+.fly__tag{z-index:3;left:auto;right:clamp(20px,4vw,64px);bottom:22px}
+@media (prefers-reduced-motion:reduce){.fly__bg img{animation:none}}
 .fly__t{position:relative;z-index:4}
 .fly__t>*{max-width:min(34vw,470px)}
 .fly__t .h2{margin:26px 0 24px;font-size:clamp(2.4rem,4.6vw,4.4rem)}
 .fly__hint{display:flex;align-items:center;gap:12px;margin-top:34px;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
 .fly__hint i{width:1px;height:34px;background:linear-gradient(var(--lamp),transparent)}
 .fly__p{position:absolute;top:0;margin:0;will-change:transform;z-index:2}
-.fly__m{overflow:hidden;border-radius:2px;background:var(--night-3);box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.fly__m{overflow:hidden;border-radius:2px;background:var(--night-3);box-shadow:0 40px 90px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.14)}
 .fly__m img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.12));will-change:transform}
 .fly__p .tag{left:12px;top:12px;bottom:auto}
 .fly__p figcaption{margin-top:12px;font-size:.84rem;color:var(--mist)}
@@ -278,7 +283,12 @@ ol,ul{padding:0;list-style:none}
 @media (max-width:900px){
   .fly{height:auto;padding-block:clamp(64px,12vw,104px)}
   .fly__pin{position:static;height:auto;overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:var(--wrap);margin-inline:auto}
-  .fly__pin::before{display:none}
+  .fly{padding-top:0}
+  .fly__bg{inset:0 calc(50% - 50vw) auto;height:78vh;width:100vw}
+  .fly__pin{position:relative!important;padding-top:34vh}
+  .fly__pin::before{inset:0 calc(50% - 50vw) auto;width:100vw;height:78vh;background:linear-gradient(180deg,rgba(10,15,22,.5) 0,rgba(10,15,22,.15) 30%,rgba(10,15,22,.85) 62%,var(--night) 100%)}
+  .fly__tag{top:84px;bottom:auto;right:0}
+  .fly__t,.fly__p{z-index:2}
   .fly__t{grid-column:1/3;width:auto;margin-bottom:22px}.fly__t>*{max-width:none}
   .fly__hint{display:none}
   .fly__p{position:relative;left:auto;right:auto;width:auto;transform:none!important}
@@ -618,7 +628,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
 
 <!-- tour -->
 <section class="tour dark">
-  <video data-src="video/aerial-drift.mp4" poster="img/drift-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <video data-src="video/aerial-drift.mp4?v=3" poster="img/drift-poster.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wrap tour__c">
     <p class="eyebrow rv">Before you visit</p>
     <h2 class="h2 rv">Walk it from <em>wherever you are.</em></h2>
@@ -674,6 +684,8 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
 </section>
 <section class="fly dark" id="proof">
   <div class="fly__pin">
+    <div class="fly__bg" aria-hidden="true"><img src="img/land-today.jpg" alt="" loading="lazy"></div>
+    <span class="tag tag--real fly__tag">Real site · drone photograph</span>
     <div class="wrap fly__t">
       <p class="eyebrow rv">On the ground</p>
       <h2 class="h2 rv">Proof before <em>promises.</em></h2>
@@ -829,14 +841,14 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
     </div>
   </div>
   <div class="gal" id="gal" tabindex="0" aria-label="Gallery of illustrative visualisations">
-    <figure><div class="frame"><video data-src="video/aerial-daynight.mp4" poster="img/aerial-day.jpg" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Aerial visualisation of the estate from day to dusk"></video><span class="tag">Illustrative</span></div><figcaption><i>01</i>The estate from above, afternoon into evening</figcaption></figure>
+    <figure><div class="frame"><video data-src="video/aerial-daynight.mp4?v=3" poster="img/aerial-day.jpg" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Aerial visualisation of the estate from day to dusk"></video><span class="tag">Illustrative</span></div><figcaption><i>01</i>The estate from above, afternoon into evening</figcaption></figure>
     <figure><div class="frame"><img src="img/home-twin.jpg" width="1400" height="2178" alt="Two contemporary white homes side by side" loading="lazy"></div><figcaption><i>02</i>Two homes on one plot</figcaption></figure>
-    <figure><div class="frame"><video data-src="video/road-dusk.mp4" poster="img/road-poster.jpg" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Visualisation of a palm-lined estate road at dusk"></video><span class="tag">Illustrative</span></div><figcaption><i>03</i>Paved, lit, palm-lined roads</figcaption></figure>
+    <figure><div class="frame"><video data-src="video/road-dusk.mp4?v=3" poster="img/road-poster.jpg?v=3" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Visualisation of a palm-lined estate road at dusk"></video><span class="tag">Illustrative</span></div><figcaption><i>03</i>Paved, lit, palm-lined roads</figcaption></figure>
     <figure><div class="frame"><img src="img/home-elevation.jpg" width="2000" height="1361" alt="Front elevation of a contemporary detached home" loading="lazy"></div><figcaption><i>04</i>A detached home, front elevation</figcaption></figure>
     <figure><div class="frame"><img src="img/home-angular.jpg" width="1400" height="1722" alt="Angular white home with double-height glazing" loading="lazy"></div><figcaption><i>05</i>Double-height glazing</figcaption></figure>
     <figure><div class="frame"><img src="img/lifestyle.jpg" width="2000" height="1361" alt="A couple walking home along an estate street after rain" loading="lazy"></div><figcaption><i>06</i>An evening walk home</figcaption></figure>
     <figure><div class="frame"><img src="img/home-street.jpg" width="2000" height="1081" alt="Street view of semi-detached homes with palms" loading="lazy"></div><figcaption><i>07</i>Semi-detached streetscape</figcaption></figure>
-    <figure><div class="frame"><video data-src="video/aerial-drift.mp4" poster="img/drift-poster.jpg" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Aerial drift over the visualised estate"></video><span class="tag">Illustrative</span></div><figcaption><i>08</i>Gatehouse to the last street</figcaption></figure>
+    <figure><div class="frame"><video data-src="video/aerial-drift.mp4?v=3" poster="img/drift-poster.jpg?v=3" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Aerial drift over the visualised estate"></video><span class="tag">Illustrative</span></div><figcaption><i>08</i>Gatehouse to the last street</figcaption></figure>
     <figure><div class="frame"><img src="img/home-front.jpg" width="1400" height="2178" alt="Contemporary home with terrace and stone detailing" loading="lazy"></div><figcaption><i>09</i>Terraces and stone detailing</figcaption></figure>
   </div>
   </div></div>
@@ -858,7 +870,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
       <p class="lede rv">Three amenities are proposed inside the estate, alongside the infrastructure every plot depends on.</p>
     </div>
     <div class="am">
-      <article class="rv"><video data-src="video/park.mp4" poster="img/park-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag tag--top">Illustrative</span><div class="am__c"><small>Proposed</small><h3>Recreational area</h3><p>Green space, a children’s play area and walking paths in the heart of the estate.</p></div></article>
+      <article class="rv"><video data-src="video/park.mp4?v=3" poster="img/park-poster.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag tag--top">Illustrative</span><div class="am__c"><small>Proposed</small><h3>Recreational area</h3><p>Green space, a children’s play area and walking paths in the heart of the estate.</p></div></article>
       <article class="rv" style="--d:.1s"><img src="img/fitness.jpg" alt="Illustrative visualisation of the proposed fitness area" loading="lazy"><span class="tag tag--top">Illustrative</span><div class="am__c"><small>Proposed</small><h3>Fitness area</h3><p>A dedicated place to train without leaving the gate.</p></div></article>
       <article class="rv"><img src="img/mall.jpg" alt="Illustrative visualisation of the proposed mini shopping mall" loading="lazy"><span class="tag tag--top">Illustrative</span><div class="am__c"><small>Proposed</small><h3>Mini shopping mall</h3><p>Everyday shopping on the estate’s commercial plot.</p></div></article>
       <article class="rv" style="--d:.1s"><img src="img/road-dusk.jpg" alt="Illustrative visualisation of an estate road at dusk" loading="lazy"><span class="tag tag--top">Illustrative</span><div class="am__c"><small>Infrastructure</small><h3>Roads, drainage, light</h3><p>A good road network with drainage and electricity throughout.</p></div></article>
@@ -1099,7 +1111,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
     c.drawImage(im,(cw-w)/2,(H-h)/2,w,h); if(this.frac<1) c.restore(); this.drawn=i;
   };
   var drive=new Seq($('#driveCv'),'seq/drive'+(small?'-m':'')+'/',small?68:101),
-      build=new Seq($('#buildCv'),'seq/build'+(small?'-m':(innerWidth*(devicePixelRatio||1)>=2300?'-hd':''))+'/',68),
+      build=new Seq($('#buildCv'),'seq/b2'+(small?'-m':(innerWidth*(devicePixelRatio||1)>=2300?'-hd':''))+'/',68),
       seqs=[drive,build], running=false; build.dpr=small?3:2;
   function loop(){ var again=false;
     seqs.forEach(function(q){ var d=q.target-q.cur; if(Math.abs(d)>.05){ q.cur+= reduce? d : d*.2; again=true; } else q.cur=q.target; q.draw(); });
