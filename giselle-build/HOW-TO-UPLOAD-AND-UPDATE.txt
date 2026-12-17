@@ -1,0 +1,58 @@
+GISELLE HOMES WEBSITE - UPLOAD AND UPDATE NOTES
+================================================
+
+A. PUTTING THE NEW SITE LIVE (about 10 minutes)
+
+1. Log in to cPanel for gisellehomes.com and open File Manager.
+2. Open the folder public_html. In Settings (top right) tick "Show Hidden Files".
+3. BACK UP FIRST: create a folder called old-site-backup. Select everything
+   else in public_html (including .htaccess) and Move it into old-site-backup.
+   Nothing is deleted. To go back, move the files out again.
+   Also take a database backup from cPanel > Backup if you want a full copy
+   of the old WordPress site.
+4. Upload giselle-homes-website.zip into public_html.
+5. Right-click the zip > Extract > extract into public_html.
+6. Check that index.html and the folders assets, data, property-listing,
+   services, about-us, blog-posts, contact-us are sitting directly inside
+   public_html (not inside another folder). Check .htaccess is there too.
+7. Delete the zip. Open https://www.gisellehomes.com in a private window.
+
+The old page addresses (for example /property-listing/, /services/,
+/about-us/, /blog-posts/, /contact-us/) are the same on the new site, and the
+old listing/article addresses redirect to the new ones, so existing links and
+Google results keep working.
+
+B. ADDING, CHANGING OR REMOVING A PROPERTY
+
+Everything is in ONE file:  data/listings.js
+Open it in the File Manager editor (right-click > Edit).
+
+- REMOVE a property: delete its whole block, from the opening { to the
+  closing }, including the comma after it.
+- CHANGE a price or wording: edit the text between the quote marks.
+- ADD a property: copy an existing block, paste it where you want it to
+  appear (the order in the file is the order on the site), then change the
+  text. The top of the file lists every field and the exact words allowed,
+  for example:
+      id        a unique short name, lower case with hyphens, no spaces
+      status    "sale", "rent" or "shortlet"
+      type      "residential", "commercial", "land" or "hospitality"
+      region    "Ikoyi", "Victoria Island", "Lekki", "Abuja" or "London"
+      price     exactly as it should be shown
+      images    the photo file names; the first is the main photo
+      featured: true  shows it on the home page
+- PHOTOS: upload them to assets/img/listings/ and list the file names in
+  "images". Landscape photos around 1600 pixels wide, under 400 KB each,
+  look best. A property with no photos shows a branded placeholder.
+
+Save the file and refresh the site. If the properties disappear after an
+edit, a comma or quote mark is missing - undo the last change.
+
+C. OTHER THINGS
+
+- Phone numbers, address and menu appear on every page. Tell the designer
+  and the pages are regenerated, or use Search/Replace across the .html files.
+- The enquiry form opens WhatsApp or the visitor's email app with the message
+  filled in. It does not store anything on the server.
+- The site is plain HTML, CSS and JavaScript. There is no WordPress, no
+  database, no plugins and no updates to run.

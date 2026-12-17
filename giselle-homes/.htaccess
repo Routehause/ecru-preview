@@ -1,0 +1,53 @@
+# Giselle Homes static site
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# old WordPress addresses -> new pages
+RewriteRule ^london-short-let-apartment-available-this-summer/?$ /property/?id=london-short-let-maisonette [R=301,L]
+RewriteRule ^madison-garden-estate/?$ /property/?id=madison-garden-estate [R=301,L]
+RewriteRule ^exquisite-commercial-property-on-6-floors/?$ /property/?id=commercial-property-six-floors [R=301,L]
+RewriteRule ^for-sale-exceptional-off-plan-project-jd-court/?$ /property/?id=jd-court-victoria-island [R=301,L]
+RewriteRule ^fantastic-off-plan-apartments-in-victoria-island/?$ /property/?id=victoria-island-off-plan-apartments [R=301,L]
+RewriteRule ^a-newly-renovated-functional-hotel-for-sale/?$ /property/?id=lekki-functional-hotel [R=301,L]
+RewriteRule ^strategic-commercial-property-off-adeola-odeku/?$ /property/?id=strategic-commercial-property-ajose-adeogun [R=301,L]
+RewriteRule ^a-block-of-apartment-for-lease-in-maitama/?$ /property/?id=maitama-apartment-block [R=301,L]
+RewriteRule ^commercial-property-directly-on-admiralty-way/?$ /property/?id=admiralty-way-commercial-property [R=301,L]
+RewriteRule ^commercial-property-directly-on-admiralty-way-2/?$ /property/?id=admiralty-way-commercial-property [R=301,L]
+RewriteRule ^lagos-state-land-use-and-property-right/?$ /blog-posts/lagos-state-land-use-and-property-right/ [R=301,L]
+RewriteRule ^exploring-the-land-use-and-property-rights-of-nigeria/?$ /blog-posts/exploring-the-land-use-and-property-rights-of-nigeria/ [R=301,L]
+RewriteRule ^understanding-land-use-and-property-rights/?$ /blog-posts/understanding-land-use-and-property-rights/ [R=301,L]
+RewriteRule ^investment-protection-risk-management-in-the-real-estate-industry/?$ /blog-posts/investment-protection-risk-management-in-the-real-estate-industry/ [R=301,L]
+RewriteRule ^determining-the-best-fit-for-your-property-investment/?$ /blog-posts/determining-the-best-fit-for-your-property-investment/ [R=301,L]
+RewriteRule ^the-accessibility-of-the-property-market-in-the-present-era/?$ /blog-posts/the-accessibility-of-the-property-market-in-the-present-era/ [R=301,L]
+RewriteRule ^the-pros-and-cons-of-property-management/?$ /blog-posts/the-pros-and-cons-of-property-management/ [R=301,L]
+RewriteRule ^consider-property-management-or-hiring-an-expert/?$ /blog-posts/consider-property-management-or-hiring-an-expert/ [R=301,L]
+RewriteRule ^benefits-of-home-warranties/?$ /blog-posts/benefits-of-home-warranties/ [R=301,L]
+RewriteRule ^accessing-the-importance-of-property-insurance-safeguarding-your-investment/?$ /blog-posts/accessing-the-importance-of-property-insurance-safeguarding-your-investment/ [R=301,L]
+RewriteRule ^the-thriving-city-of-the-new-lagos/?$ /blog-posts/the-thriving-city-of-the-new-lagos/ [R=301,L]
+RewriteRule ^things-to-know-about-rented-properties/?$ /blog-posts/things-to-know-about-rented-properties/ [R=301,L]
+RewriteRule ^residential-property-and-commercial-property/?$ /blog-posts/residential-property-and-commercial-property/ [R=301,L]
+RewriteRule ^features-and-benefits-of-smart-home-lock/?$ /blog-posts/features-and-benefits-of-smart-home-lock/ [R=301,L]
+RewriteRule ^possibilities-in-a-smart-kitchen/?$ /blog-posts/possibilities-in-a-smart-kitchen/ [R=301,L]
+RewriteRule ^smart-homes-and-their-advantages-disadvantages/?$ /blog-posts/smart-homes-and-their-advantages-disadvantages/ [R=301,L]
+RewriteRule ^factors-to-consider-before-remodeling-your-kitchen/?$ /blog-posts/factors-to-consider-before-remodeling-your-kitchen/ [R=301,L]
+RewriteRule ^why-buying-a-home-is-better-than-renting/?$ /blog-posts/why-buying-a-home-is-better-than-renting/ [R=301,L]
+RewriteRule ^buying-land-in-nigeria-the-legal-requirements/?$ /blog-posts/buying-land-in-nigeria-the-legal-requirements/ [R=301,L]
+RewriteRule ^how-to-make-your-house-a-home/?$ /blog-posts/how-to-make-your-house-a-home/ [R=301,L]
+RewriteRule ^category/properties/lease/?$ /property-listing/?status=rent [R=301,L]
+RewriteRule ^category/properties/sale/?$ /property-listing/?status=sale [R=301,L]
+RewriteRule ^category/properties/?$ /property-listing/ [R=301,L]
+RewriteRule ^category/ /blog-posts/ [R=301,L]
+RewriteRule ^property-list/?$ /property-listing/ [R=301,L]
+RewriteRule ^(blog|home)/?$ / [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|js)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(webp|jpg|jpeg|png|svg|woff2|mp4|css)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+</IfModule>
