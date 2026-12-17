@@ -7,7 +7,7 @@ import json, os, html, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'giselle-homes')
-V = '5'
+V = '6'
 SITE = 'https://www.gisellehomes.com/'
 ARTS = json.load(open(os.path.join(HERE, 'articles.json'), encoding='utf-8'))
 e = html.escape
@@ -187,7 +187,7 @@ def home():
 </div></section>
 
 <section class="sec bg-stone"><div class="wrap ceo">
-  <div class="ceo__ph rv"><img src="assets/img/ceo.webp" alt="Millicent Duru, Chief Executive Officer of Giselle Homes" loading="lazy"></div>
+  <div class="ceo__ph rv"><img src="assets/img/ceo-2.webp" alt="Millicent Duru, Chief Executive Officer of Giselle Homes" loading="lazy"></div>
   <div class="rv"><span class="eyebrow">Leadership</span>
     <blockquote>&ldquo;I have built my reputation by emphasizing our core values of Trust, Respect, Integrity and Commitment. These are the standards I work by, and the promises I make to my Investors and Developers.&rdquo;</blockquote>
     <cite>Millicent Duru<span>Chief Executive Officer</span></cite>
@@ -275,7 +275,7 @@ def about():
   </ul>
 </div></section>
 <section class="sec bg-stone" id="leadership"><div class="wrap ceo" style="align-items:start">
-  <div class="ceo__ph rv" style="position:sticky;top:110px"><img src="{r}assets/img/ceo.webp" alt="Millicent Duru, Chief Executive Officer of Giselle Homes" loading="lazy"></div>
+  <div class="ceo__ph rv" style="position:sticky;top:110px"><img src="{r}assets/img/ceo-2.webp" alt="Millicent Duru, Chief Executive Officer of Giselle Homes" loading="lazy"></div>
   <div class="rv"><span class="eyebrow">Meet our CEO</span><h2 class="h2" style="margin-top:20px">Millicent Duru</h2><p class="small" style="margin-top:8px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Chief Executive Officer</p>
     <div class="split__body" style="margin-top:28px">
       <p style="font-family:var(--serif);font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.3;color:var(--ink)">Millicent Duru is a seasoned real estate professional with over two decades of experience, leveraging her expertise to deliver exceptional results.</p>

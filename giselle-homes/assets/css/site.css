@@ -210,8 +210,8 @@ ul,ol{list-style:none}
 /* CEO */
 .ceo{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(30px,6vw,110px);align-items:center}
 .ceo__ph{position:relative;aspect-ratio:4/5;background:linear-gradient(180deg,var(--stone) 0%,var(--stone-2) 100%);overflow:hidden}
-.ceo__ph::before{content:"";position:absolute;inset:16px;border:1px solid rgba(163,132,79,.45);z-index:1;pointer-events:none}
-.ceo__ph img{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:none;transform:translateX(-50%)}
+.ceo__ph::before{content:"";position:absolute;inset:16px;border:1px solid rgba(255,255,255,.55);z-index:1;pointer-events:none}
+.ceo__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .ceo blockquote{font-family:var(--serif);font-size:clamp(1.55rem,2.6vw,2.5rem);line-height:1.22;margin:24px 0 30px}
 .ceo cite{display:block;font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
 .ceo cite span{display:block;margin-top:6px;color:var(--ink-3);font-weight:500}
