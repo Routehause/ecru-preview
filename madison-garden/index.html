@@ -599,7 +599,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
 
 <header class="hero dark" id="top">
   <div class="hero__pin">
-    <img class="cv-poster" src="img/hero-poster.jpg" alt="The Madison Garden Estate gatehouse at dusk" fetchpriority="high">
+    <img class="cv-poster" src="img/hero-poster.jpg?v=9" alt="The Madison Garden Estate gatehouse at dusk" fetchpriority="high">
     <canvas class="cv" id="driveCv" aria-hidden="true"></canvas>
     <div class="hero__shade" id="heroShade"></div>
     
@@ -1112,9 +1112,9 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
     if(this.frac<1){ c.clearRect(0,0,cw,ch); c.save(); c.beginPath(); c.rect(0,0,cw,H); c.clip(); }
     c.drawImage(im,(cw-w)/2,(H-h)/2,w,h); if(this.frac<1) c.restore(); this.drawn=i;
   };
-  var drive=new Seq($('#driveCv'),'seq/drive'+(small?'-m':'')+'/',small?68:101),
+  var drive=new Seq($('#driveCv'),'seq/d2'+(small?'-m':(innerWidth*(devicePixelRatio||1)>=2300?'-hd':''))+'/',small?68:101),
       build=new Seq($('#buildCv'),'seq/b3'+(small?'-m':(innerWidth*(devicePixelRatio||1)>=2300?'-hd':''))+'/',68),
-      seqs=[drive,build], running=false; build.dpr=small?3:2;
+      seqs=[drive,build], running=false; build.dpr=small?3:2; drive.dpr=small?3:2;
   function loop(){ var again=false;
     seqs.forEach(function(q){ var d=q.target-q.cur; if(Math.abs(d)>.05){ q.cur+= reduce? d : d*.2; again=true; } else q.cur=q.target; q.draw(); });
     if(again) requestAnimationFrame(loop); else running=false; }
