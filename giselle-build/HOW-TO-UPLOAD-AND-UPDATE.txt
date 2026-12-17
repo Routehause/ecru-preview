@@ -31,14 +31,16 @@ Open it in the File Manager editor (right-click > Edit).
   closing }, including the comma after it.
 - CHANGE a price or wording: edit the text between the quote marks.
 - ADD a property: copy an existing block, paste it where you want it to
-  appear (the order in the file is the order on the site), then change:
-      id      a unique short name, lower case with dashes, no spaces
-      title, status ("For Sale", "For Rent" or "Short Let"),
-      type ("Residential", "Commercial" or "Land"),
-      area, region ("Ikoyi", "Lekki", "Victoria Island", "Abuja", "London"),
-      price, summary, description, features
-      images  the photo file names
-      featured: true  puts it on the home page (first five are shown)
+  appear (the order in the file is the order on the site), then change the
+  text. The top of the file lists every field and the exact words allowed,
+  for example:
+      id        a unique short name, lower case with hyphens, no spaces
+      status    "sale", "rent" or "shortlet"
+      type      "residential", "commercial", "land" or "hospitality"
+      region    "Ikoyi", "Victoria Island", "Lekki", "Abuja" or "London"
+      price     exactly as it should be shown
+      images    the photo file names; the first is the main photo
+      featured: true  shows it on the home page
 - PHOTOS: upload them to assets/img/listings/ and list the file names in
   "images". Landscape photos around 1600 pixels wide, under 400 KB each,
   look best. A property with no photos shows a branded placeholder.

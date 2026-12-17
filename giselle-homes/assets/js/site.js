@@ -32,17 +32,23 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }) : null;
   function reveal(scope) { $$('.rv:not(.is-in)', scope).forEach(function (el, i) { if (!io) { el.classList.add('is-in'); return; } io.observe(el); }); }
 
-  /* hero film */
-  var hv = $('.hero video');
-  if (hv) {
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var saver = navigator.connection && navigator.connection.saveData;
-    if (!reduce && !saver) {
-      hv.src = hv.getAttribute('data-src');
-      hv.addEventListener('playing', function () { hv.classList.add('is-on'); }, { once: true });
-      var p = hv.play(); if (p && p.catch) p.catch(function () { });
-    }
+  /* films: hero starts at once, the others when they come into view */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saver = navigator.connection && navigator.connection.saveData;
+  function startFilm(v) {
+    if (reduce || saver || v.getAttribute('src')) return;
+    v.src = v.getAttribute('data-src');
+    v.addEventListener('playing', function () { v.classList.add('is-on'); }, { once: true });
+    var p = v.play(); if (p && p.catch) p.catch(function () { });
   }
+  function films(scope) {
+    $$('video[data-src]', scope).forEach(function (v) {
+      if (v.closest('.hero') || !('IntersectionObserver' in window)) { startFilm(v); return; }
+      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { startFilm(v); o.disconnect(); } }, { rootMargin: '300px' });
+      o.observe(v);
+    });
+  }
+  films(document);
 
   /* helpers */
   function img(l, i) { return ROOT + 'assets/img/listings/' + l.images[i || 0]; }
@@ -156,6 +162,7 @@
         '<div class="pd-price"><span>' + (l.status === 'sale' ? 'Price' : l.status === 'rent' ? 'Rent' : 'Rate') + '</span><b>' + esc(l.price) + '</b>' + (l.priceNote ? '<span style="color:var(--ink-3)">' + esc(l.priceNote) + '</span>' : '') + '</div></div></div></section>';
       if (has) {
         h += '<section class="gal"><div class="gal__main" data-gal>' + l.images.map(function (s, i) { return '<img src="' + img(l, i) + '" alt="' + esc(l.title + ', photo ' + (i + 1)) + '"' + (i ? ' loading="lazy"' : '') + (i === 0 ? ' class="is-on"' : '') + '>'; }).join('') +
+          (l.video ? '<video class="gal__film is-first" muted loop playsinline preload="none" data-src="' + ROOT + 'assets/video/' + l.video + '"></video>' : '') +
           (l.staged ? '<span class="gal__note">' + esc(l.stagedNote || 'Virtually staged. Furnishings and finishes are indicative.') + '</span>' : '') +
           (l.images.length > 1 ? '<div class="gal__nav"><span data-gal-n>1 / ' + l.images.length + '</span><button type="button" data-gal-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" data-gal-next aria-label="Next photo">' + ARROW + '</button></div>' : '') +
           '</div>' + (l.images.length > 1 ? '<div class="wrap"><div class="gal__thumbs">' + l.images.map(function (s, i) { return '<button type="button" data-gal-t="' + i + '" aria-label="Photo ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : '') + '><img src="' + img(l, i) + '" alt="" loading="lazy"></button>'; }).join('') + '</div></div>' : '') + '</section>';
@@ -175,6 +182,8 @@
       if (rel.length) h += '<section class="sec bg-paper"><div class="wrap"><div class="shead"><div><span class="eyebrow">More from the portfolio</span><h2 class="h2">You may also consider</h2></div><div class="shead__r"><a class="link" href="' + ROOT + 'property-listing/">All properties ' + ARROW + '</a></div></div><div class="pgrid">' + rel.map(card).join('') + '</div></div></section>';
       pd.innerHTML = h;
       var gm = $('[data-gal]', pd);
+      films(pd);
+      var film = gm && $('.gal__film', gm);
       if (gm && l.images.length > 1) {
         var cur = 0, pics = $$('img', gm), th = $$('[data-gal-t]', pd), n = $('[data-gal-n]', pd);
         var fit = function () { gm.classList.toggle('is-contain', pics[cur].naturalHeight > pics[cur].naturalWidth * 1.05); };
@@ -183,6 +192,7 @@
           pics.forEach(function (p, k) { p.classList.toggle('is-on', k === cur); });
           th.forEach(function (t, k) { if (k === cur) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
           if (n) n.textContent = (cur + 1) + ' / ' + pics.length;
+          if (film) film.classList.toggle('is-first', cur === 0);
           if (pics[cur].complete) fit(); else pics[cur].addEventListener('load', fit, { once: true });
         };
         $('[data-gal-next]', pd).addEventListener('click', function () { go(cur + 1); });

@@ -7,7 +7,7 @@ import json, os, html, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'giselle-homes')
-V = '4'
+V = '5'
 SITE = 'https://www.gisellehomes.com/'
 ARTS = json.load(open(os.path.join(HERE, 'articles.json'), encoding='utf-8'))
 e = html.escape
@@ -173,7 +173,8 @@ def home():
 </div></section>
 
 <section class="feat">
-  <img src="assets/img/listings/madison-1.webp" alt="Entrance to Madison Garden Estate, Chevron Drive, at twilight" loading="lazy">
+  <img src="assets/img/madison-poster.jpg" alt="A street of homes in Madison Garden Estate at dusk" loading="lazy">
+  <video muted loop playsinline preload="none" data-src="assets/video/madison.mp4?v={V}" aria-hidden="true"></video>
   <div class="wrap feat__in rv"><span class="eyebrow">A Giselle Homes project</span><h2 class="h2">Madison Garden Estate</h2>
     <p class="lede">Prime residential land in a gated estate on Chevron Drive, Lekki. Fully dry land, ready for immediate construction.</p>
     <div class="feat__facts"><div><b>648 sqm</b>Plot size</div><div><b>Chevron Drive</b>Lekki, Lagos</div><div><b>Deed of Assignment</b>Registered title</div></div>

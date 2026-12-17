@@ -22,9 +22,10 @@
      region    used by the location filter: "Ikoyi", "Victoria Island", "Lekki", "Abuja" or "London"
      price     exactly as it should be shown
      priceNote small text under the price (optional)
-     featured  true = shown on the home page (first six featured are used)
+     featured  true = shown on the home page (first five featured are used)
      staged    true = shows the "virtually staged" note on the photos
      images    list of photo file names; the first one is the main photo. Use [] for none.
+     video     optional short film shown over the first photo; the file lives in assets/video/
      phone     number for this property's Call / WhatsApp buttons (optional)
    ===================================================================== */
 window.GH_LISTINGS = [
@@ -116,6 +117,7 @@ window.GH_LISTINGS = [
     features: ["5 en-suite bedrooms", "1 room BQ", "Private swimming pool", "Grand family lounge", "Designer fitted kitchen + balcony", "Walk-in closet", "Dedicated laundry room", "Elegant guest toilet", "Statement pop-ceiling finishes", "Premium sanitary wares", "Expansive private compound", "Secure, serene & exclusive estate"],
     facts: [["Location", "Madison Garden Estate, Chevron Drive, Lagos"], ["Status", "Off-plan"], ["Completion", "July 2027"], ["Payment", "35% initial deposit, balance spread over 6–8 months"]],
     images: ["mendoza-1.webp"],
+    video: "mendoza.mp4",
     phone: "+2348037116499"
   },
   {
@@ -132,6 +134,7 @@ window.GH_LISTINGS = [
     features: ["6 spacious bedrooms", "Fully equipped kitchen with pantry", "Ante-room with visitors' toilet", "Expansive master suite with private terrace", "Sitting on 670 sqm of prime land", "Parking space for up to 15 vehicles"],
     facts: [["Location", "Pinnock Beach Estate, Jakande, Lekki, Lagos"], ["Land size", "670 sqm"], ["Title", "Registered Deed of Assignment"]],
     images: ["pinnock-1.webp"],
+    video: "pinnock.mp4",
     phone: "+2348037116499"
   },
   {
