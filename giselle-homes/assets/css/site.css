@@ -405,3 +405,9 @@ ul,ol{list-style:none}
 .gal__nav,.gal__note{z-index:3}
 .feat>video{opacity:0;transition:opacity 1.2s ease}
 .feat>video.is-on{opacity:1}
+.soc{display:flex;gap:12px;margin-top:22px}
+.soc a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%;opacity:.8;transition:opacity .3s,background .3s,color .3s}
+.soc a:hover{opacity:1;background:var(--brass-l);border-color:var(--brass-l);color:var(--green-d)}
+.soc svg{width:20px;height:20px}
+.cinfo .soc{margin-top:14px}
+.cinfo .soc a:hover{color:#fff;background:var(--green);border-color:var(--green)}
