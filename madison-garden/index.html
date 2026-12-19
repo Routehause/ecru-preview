@@ -120,6 +120,11 @@ ol,ul{padding:0;list-style:none}
 .nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--lamp);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
 .nav__links a:hover{opacity:1}.nav__links a:hover::after{transform:scaleX(1)}
 .nav .btn{min-height:42px;padding:0 22px;font-size:.66rem}
+.nav__soc{display:flex;gap:2px;margin-right:-10px}
+.nav__soc a{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;opacity:.85;transition:opacity .3s,color .3s}
+.nav__soc a:hover{opacity:1;color:var(--lamp)}
+.nav__soc svg{width:17px;height:17px}
+@media (max-width:1320px){.nav__in{gap:8px}.nav__soc{margin:0 0 0 auto}}
 .burger{display:none;width:44px;height:44px;background:none;border:1px solid var(--line-d);border-radius:2px;cursor:pointer;position:relative}
 .burger::before,.burger::after{content:"";position:absolute;left:12px;right:12px;height:1px;background:#fff;transition:transform .3s var(--ease),top .3s}
 .burger::before{top:17px}.burger::after{top:25px}
@@ -129,7 +134,7 @@ ol,ul{padding:0;list-style:none}
 .menu.is-open{opacity:1;visibility:visible}
 .menu a{font-family:var(--serif);font-size:2.3rem;text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line-d)}
 .menu .btn{margin-top:26px;font-family:var(--sans);font-size:.82rem;border-bottom:0}
-@media (max-width:1080px){.nav__links,.nav .btn{display:none}.burger{display:block}}
+@media (max-width:1320px){.nav__links,.nav .btn{display:none}.burger{display:block}}
 
 /* ---------- hero: scroll through the gate ---------- */
 .hero{position:relative;height:360vh;color:#fff;background:var(--night)}
@@ -626,6 +631,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
       <a href="#ownership">Ownership</a>
       <a href="#faq">FAQ</a>
     </div>
+    <div class="nav__soc"><a href="https://www.instagram.com/madisongardnestate/" target="_blank" rel="noopener" aria-label="Madison Garden Estate on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.6"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/share/1D3ZAoqeqq/" target="_blank" rel="noopener" aria-label="Madison Garden Estate on Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.9h2.6l.4-3.1h-3V8c0-.9.3-1.5 1.6-1.5h1.6V3.700c-.3 0-1.200-.1-2.300-.1-2.300 0-3.900 1.400-3.900 4V10H8v3.100h2.600V21z"/></svg></a></div>
     <a class="btn btn--lamp" href="#enquire">Book a site visit</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"></button>
   </div>
