@@ -526,6 +526,46 @@ ol,ul{padding:0;list-style:none}
 .foot__grid h4{margin:0 0 14px;font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--lamp)}
 .foot__grid a{display:block;text-decoration:none;padding:3px 0;color:#d9dee2}
 .foot__grid a:hover{color:var(--lamp)}
+/* film reel: client drone footage */
+.reel{position:relative;background:radial-gradient(120% 90% at 78% 40%,#16212e 0,var(--night) 62%);color:#f1f3ef;padding:clamp(72px,9vw,140px) 0;overflow:hidden}
+.reel__g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,6vw,110px);align-items:center}
+.reel__t .h2{margin:26px 0 20px}
+.reel__list{list-style:none;margin:clamp(26px,3vw,44px) 0 0;padding:0;border-top:1px solid var(--line-d)}
+.reel__list li{border-bottom:1px solid var(--line-d)}
+.reel__list button{position:relative;display:grid;grid-template-columns:44px 1fr;column-gap:8px;align-items:baseline;width:100%;padding:15px 0 15px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;opacity:.46;transition:opacity .5s var(--ease),padding .5s var(--ease)}
+.reel__list button:hover{opacity:.8}
+.reel__list span{font-size:.68rem;font-weight:600;letter-spacing:.2em;color:var(--lamp)}
+.reel__list b{font-family:var(--serif);font-weight:400;font-size:clamp(1.25rem,1.9vw,1.75rem);line-height:1.15;letter-spacing:-.005em}
+.reel__list i{grid-column:2;font-style:normal;font-size:.92rem;line-height:1.5;color:var(--mist);max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--ease),opacity .5s var(--ease),margin .6s var(--ease)}
+.reel__list button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--lamp);transform:scaleX(var(--p,0));transform-origin:left}
+.reel__list .is-on{opacity:1;padding:20px 0 20px}
+.reel__list .is-on i{max-height:3em;opacity:1;margin-top:6px}
+.reel__stage{position:relative;width:min(42vw,560px,calc((100svh - 150px)*.891));aspect-ratio:752/844;overflow:hidden;border-radius:3px;background:var(--night-3);box-shadow:0 50px 120px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.12)}
+.reel__stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s var(--ease),transform 7s linear}
+.reel__stage video.is-on{opacity:1;transform:scale(1)}
+.reel__stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,18,.5) 0,rgba(8,12,18,0) 20%,rgba(8,12,18,0) 62%,rgba(8,12,18,.6) 100%)}
+.reel__bars{position:absolute;z-index:3;left:14px;right:14px;top:14px;display:flex;gap:5px}
+.reel__bars i{flex:1;height:2px;background:rgba(255,255,255,.28);overflow:hidden;border-radius:2px}
+.reel__bars b{display:block;height:100%;background:var(--lamp);transform:scaleX(var(--p,0));transform-origin:left}
+.reel__cap{display:none}
+.reel__nav{position:absolute;z-index:3;bottom:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(8,12,18,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.reel__nav:hover{background:var(--lamp);border-color:var(--lamp);color:#070b10}
+.reel__nav svg{width:18px;height:18px}
+.reel__nav--n{right:12px}.reel__nav--p{right:64px}
+@media (max-width:900px){
+  .reel__g{grid-template-columns:1fr;gap:30px}
+  .reel__stage{width:100%;max-width:520px;margin:0 auto}
+  .reel__t .lede{display:none}
+  .reel__t .h2{margin:22px 0 0}
+  .reel__list{display:none}
+  .reel__t{order:-1}
+  .reel__cap{display:block;position:absolute;z-index:2;left:16px;right:124px;bottom:58px;text-shadow:0 2px 24px rgba(0,0,0,.7)}
+  .reel__cap b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.1}
+  .reel__cap span{display:block;margin-top:6px;font-size:.9rem;color:#e6eaed}
+  .reel__stage .tag{left:14px;bottom:14px}
+  .reel__stage::after{background:linear-gradient(180deg,rgba(8,12,18,.5) 0,rgba(8,12,18,0) 18%,rgba(8,12,18,0) 44%,rgba(8,12,18,.86) 82%)}
+}
+@media (prefers-reduced-motion:reduce){.reel__stage video{transition:none;transform:none}}
 .foot__soc{display:flex;gap:12px;margin:0 0 14px}
 .foot__grid .foot__soc a{width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%;transition:background .3s,color .3s,border-color .3s}
 .foot__grid .foot__soc a:hover{background:var(--lamp);border-color:var(--lamp);color:#070b10}
@@ -713,6 +753,40 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
       <span class="tag tag--real">Real site · drone photograph</span>
       <figcaption><b>The whole parcel</b>The land with its neighbours on every side.</figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- film: the client's own drone footage -->
+<section class="reel dark" id="film" aria-label="Madison Garden Estate filmed from the air">
+  <div class="wrap reel__g">
+    <div class="reel__t">
+      <p class="eyebrow rv">Filmed from the air</p>
+      <h2 class="h2 rv">The estate, <em>on film.</em></h2>
+      <p class="lede rv">Drone footage of the land, the gatehouse and the streets around it.</p>
+      <ol class="reel__list rv" id="reelList">
+        <li><button type="button" data-i="0"><span>01</span><b>Lekki Peninsula, Lagos</b><i>The neighbourhood, seen from the air.</i></button></li>
+        <li><button type="button" data-i="1"><span>02</span><b>Chevron Drive</b><i>The estate sits just off it.</i></button></li>
+        <li><button type="button" data-i="2"><span>03</span><b>The gatehouse</b><i>Built, and standing on site.</i></button></li>
+        <li><button type="button" data-i="3"><span>04</span><b>Residential and commercial plots</b><i>Available on Chevron Drive.</i></button></li>
+        <li><button type="button" data-i="4"><span>05</span><b>648 sqm</b><i>Every plot is the same size.</i></button></li>
+        <li><button type="button" data-i="5"><span>06</span><b>Established neighbours</b><i>Built-up estates on every side.</i></button></li>
+        <li><button type="button" data-i="6"><span>07</span><b>Instant allocation</b><i>Limited plots available.</i></button></li>
+      </ol>
+    </div>
+    <div class="reel__stage rv" id="reel">
+      <div class="reel__bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <video data-reel="video/film-sunrise.mp4?v=1" poster="img/film-sunrise.jpg?v=1" muted playsinline preload="none" aria-hidden="true"></video>
+      <video data-reel="video/film-chevron.mp4?v=1" poster="img/film-chevron.jpg?v=1" muted playsinline preload="none" aria-hidden="true"></video>
+      <video data-reel="video/film-gate.mp4?v=1" poster="img/film-gate.jpg?v=1" muted playsinline preload="none" aria-hidden="true"></video>
+      <video data-reel="video/film-sign.mp4?v=1" poster="img/film-sign.jpg?v=1" muted playsinline preload="none" aria-hidden="true"></video>
+      <video data-reel="video/film-land.mp4?v=1" poster="img/film-land.jpg?v=1" muted playsinline preload="none" aria-hidden="true"></video>
+      <video data-reel="video/film-around.mp4?v=1" poster="img/film-around.jpg?v=1" muted playsinline preload="none" aria-hidden="true"></video>
+      <video data-reel="video/film-plots.mp4?v=1" poster="img/film-plots.jpg?v=1" muted playsinline preload="none" aria-hidden="true"></video>
+      <span class="tag tag--real">Real site · drone footage</span>
+      <div class="reel__cap" aria-hidden="true"><b id="reelB"></b><span id="reelS"></span></div>
+      <button class="reel__nav reel__nav--p" type="button" aria-label="Previous clip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <button class="reel__nav reel__nav--n" type="button" aria-label="Next clip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -1026,7 +1100,7 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
     <div class="foot__grid">
       <div><h4>Madison Garden Estate</h4><p>Chevron Drive, Lekki Peninsula, Lagos.<br>A development by Giselle Homes Ltd.</p></div>
       <div><h4>Explore</h4><a href="#land">The land</a><a href="#masterplan">Masterplan</a><a href="#ownership">Ownership</a><a href="#faq">FAQ</a></div>
-      <div><h4>Follow</h4><div class="foot__soc"><a href="https://www.instagram.com/madisongardnestate/" target="_blank" rel="noopener" aria-label="Madison Garden Estate on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.6"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a><!-- FACEBOOK: add the page link here --></div><a href="https://www.instagram.com/madisongardnestate/" target="_blank" rel="noopener">Instagram</a><a href="https://youtu.be/L_zLumkLM0Y" target="_blank" rel="noopener">YouTube</a><a href="https://my.matterport.com/show/?m=zEWsxhZpGba" target="_blank" rel="noopener">3D tour</a></div>
+      <div><h4>Follow</h4><div class="foot__soc"><a href="https://www.instagram.com/madisongardnestate/" target="_blank" rel="noopener" aria-label="Madison Garden Estate on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.6"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/share/1D3ZAoqeqq/" target="_blank" rel="noopener" aria-label="Madison Garden Estate on Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.9h2.6l.4-3.1h-3V8c0-.9.3-1.5 1.6-1.5h1.6V3.700c-.3 0-1.200-.1-2.300-.1-2.300 0-3.900 1.400-3.900 4V10H8v3.100h2.600V21z"/></svg></a></div><a href="https://www.instagram.com/madisongardnestate/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1D3ZAoqeqq/" target="_blank" rel="noopener">Facebook</a><a href="https://youtu.be/L_zLumkLM0Y" target="_blank" rel="noopener">YouTube</a><a href="https://my.matterport.com/show/?m=zEWsxhZpGba" target="_blank" rel="noopener">3D tour</a></div>
     </div>
     <div class="foot__legal">
       <p>Visualisations show the planned estate and homes that may be built on it; final layout, designs, landscaping and amenities may vary. Images marked “Real site” are photographs of the land and gatehouse. Proposed amenities are subject to change. Prices are subject to periodic review. Nothing on this page is an offer or a contract.</p>
@@ -1094,6 +1168,43 @@ dialog.lb::backdrop{background:rgba(7,11,16,.9)}
     },{rootMargin:'200px 0px'});
     vids.forEach(function(v){ vo.observe(v); });
   } else { vids.forEach(function(v){ v.src=v.dataset.src; v.controls=true; }); }
+
+  /* ---- film reel: plays the drone clips one after another ---- */
+  (function(){
+    var st=document.getElementById('reel'); if(!st) return;
+    var vs=$$('video',st), bars=$$('.reel__bars i',st), btns=$$('#reelList button');
+    var cb=document.getElementById('reelB'), cs=document.getElementById('reelS');
+    var cur=-1, inview=false, raf=0;
+    function load(v){ if(!v.getAttribute('src')){ v.src=v.dataset.reel; } }
+    function setP(i,p){ bars[i].style.setProperty('--p',p); if(btns[i]) btns[i].style.setProperty('--p',p); }
+    function show(i){
+      i=(i+vs.length)%vs.length;
+      if(cur>=0 && cur!==i){ vs[cur].pause(); vs[cur].classList.remove('is-on'); if(btns[cur]) btns[cur].classList.remove('is-on'); }
+      cur=i; var v=vs[i];
+      vs.forEach(function(x,k){ setP(k,k<i?1:0); });
+      v.classList.add('is-on'); if(btns[i]){ btns[i].classList.add('is-on'); cb.textContent=btns[i].querySelector('b').textContent; cs.textContent=btns[i].querySelector('i').textContent; }
+      if(reduce) return;
+      load(v); try{ v.currentTime=0; }catch(e){}
+      if(inview){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+      load(vs[(i+1)%vs.length]);
+    }
+    function tick(){
+      var v=vs[cur];
+      if(v && v.duration){ setP(cur,Math.min(1,v.currentTime/v.duration)); }
+      raf=inview?requestAnimationFrame(tick):0;
+    }
+    vs.forEach(function(v,k){ v.addEventListener('ended',function(){ if(k===cur) show(cur+1); }); });
+    btns.forEach(function(b){ b.addEventListener('click',function(){ show(+b.dataset.i); }); });
+    st.querySelector('.reel__nav--n').addEventListener('click',function(){ show(cur+1); });
+    st.querySelector('.reel__nav--p').addEventListener('click',function(){ show(cur-1); });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        inview=es[0].isIntersecting;
+        if(inview){ if(cur<0) show(0); else if(!reduce){ var p=vs[cur].play(); if(p&&p.catch) p.catch(function(){}); } if(!raf && !reduce) raf=requestAnimationFrame(tick); }
+        else if(cur>=0){ vs[cur].pause(); }
+      },{rootMargin:'100px 0px'}).observe(st);
+    } else { inview=true; show(0); tick(); }
+  })();
 
   /* ---- frame sequences drawn to canvas, driven by scroll ---- */
   var small=matchMedia('(max-width: 820px)').matches;
