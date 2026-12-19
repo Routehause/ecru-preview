@@ -7,7 +7,7 @@ import json, os, html, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'giselle-homes')
-V = '6'
+V = '7'
 SITE = 'https://www.gisellehomes.com/'
 ARTS = json.load(open(os.path.join(HERE, 'articles.json'), encoding='utf-8'))
 e = html.escape
@@ -18,6 +18,11 @@ TEL1, TEL2 = '+2348091764222', '+2348023102481'
 WA = 'https://wa.me/2348023102481?text=' + 'Hello%20Giselle%20Homes%2C%20I%20would%20like%20to%20make%20an%20enquiry.'
 ADDRESS = 'Beulah Land Plaza, Plot 9, Block 113 Lekki-Epe Expressway, by 3rd Roundabout, Lekki Phase 1, Lagos'
 INSTA = 'https://www.instagram.com/gisellehomes/'
+FACEBOOK = ''  # paste the Facebook page address here and the icon appears
+IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.6"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>'
+FB_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.6 1.6-1.6h1.7V3.300c-.3 0-1.300-.1-2.500-.1-2.400 0-4.100 1.500-4.100 4.200v2.400H7.600V13h2.700v8z"/></svg>'
+SOCIAL = ('<div class="soc"><a href="' + INSTA + '" target="_blank" rel="noopener" aria-label="Giselle Homes on Instagram" title="Instagram">' + IG_SVG + '</a>'
+          + (('<a href="' + FACEBOOK + '" target="_blank" rel="noopener" aria-label="Giselle Homes on Facebook" title="Facebook">' + FB_SVG + '</a>') if FACEBOOK else '') + '</div>')
 
 NAV = [('property-listing/', 'Properties'), ('services/', 'Services'), ('about-us/', 'About'), ('blog-posts/', 'Insights'), ('contact-us/', 'Contact')]
 
@@ -92,7 +97,7 @@ def page(path, title, desc, body, root, over=False, current='', listings=False, 
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__grid">
-      <div><a class="brand" href="{root or './'}"><img src="{root}assets/img/logo.webp" alt="" width="58" height="58"><span>Giselle Homes</span></a><p class="ftr__tag">Think Luxury. Think Giselle Homes.</p></div>
+      <div><a class="brand" href="{root or './'}"><img src="{root}assets/img/logo.webp" alt="" width="58" height="58"><span>Giselle Homes</span></a><p class="ftr__tag">Think Luxury. Think Giselle Homes.</p>{SOCIAL}</div>
       <div><h4>Explore</h4><ul>{''.join('<li><a href="%s%s">%s</a></li>' % (root, h, t) for h, t in NAV)}</ul></div>
       <div><h4>Company</h4><ul><li><a href="{root}about-us/#leadership">Leadership</a></li><li><a href="{root}environment-and-safety/">Environment &amp; Safety</a></li><li><a href="{root}vacancies/">Vacancies</a></li><li><a href="https://madisongardenestate.com" target="_blank" rel="noopener">Madison Garden Estate</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
       <div><h4>Contact</h4><ul><li>{ADDRESS}</li><li><a href="tel:{TEL1}">{PHONE1}</a> &nbsp;|&nbsp; <a href="tel:{TEL2}">{PHONE2}</a></li><li><a href="mailto:enquiries@gisellehomes.com">enquiries@gisellehomes.com</a></li></ul></div>
@@ -343,7 +348,7 @@ def contact():
     <div><dt>Telephone</dt><dd><a href="tel:{TEL1}">{PHONE1}</a><br><a href="tel:{TEL2}">{PHONE2}</a></dd></div>
     <div><dt>Sales enquiries</dt><dd><a href="tel:+2348037116499">+234 803 711 6499</a><br><a href="tel:+2348160272244">+234 816 027 2244</a></dd></div>
     <div><dt>Email</dt><dd><a href="mailto:enquiries@gisellehomes.com">enquiries@gisellehomes.com</a></dd></div>
-    <div><dt>Follow</dt><dd><a href="{INSTA}" target="_blank" rel="noopener">Instagram @gisellehomes</a></dd></div>
+    <div><dt>Follow</dt><dd><a href="{INSTA}" target="_blank" rel="noopener">Instagram @gisellehomes</a>{SOCIAL}</dd></div>
   </dl>
   <form class="form rv" data-form>
     <h2>Send an enquiry</h2><p class="small">Your message opens in WhatsApp or your email app, ready to send. Nothing is stored on this website.</p>
