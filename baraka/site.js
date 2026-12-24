@@ -11,7 +11,7 @@ if(!festive)$$('a[href*="#christmas"],#t-christmas').forEach(a=>(a.closest('li')
 /* header */
 const top=$('.top');let last=0;
 const head=()=>{const y=scrollY,h=$('.hero'),edge=h?h.offsetHeight-90:120;
-  top.classList.toggle('solid',y>edge);top.classList.toggle('away',y>last&&y>edge+200);last=y};
+  top.classList.toggle('bare',!!h&&y<edge-innerHeight*.35);top.classList.toggle('solid',y>edge);top.classList.toggle('away',y>last&&y>edge+200);last=y};
 addEventListener('scroll',head,{passive:true});head();
 const over=$('.over');
 $('.burger').onclick=()=>{$$('.pic img',over).forEach((i,n)=>{i.src=i.dataset.src;i.classList.toggle('on',!n)});over.showModal();document.documentElement.style.overflow='hidden'};
@@ -24,62 +24,52 @@ $$('a',over).forEach(a=>a.addEventListener('click',()=>over.close()));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 $$('.rv').forEach(e=>io.observe(e));
 
-/* hero film: scroll scrubs a frame sequence */
+/* hero: the finished dish lifts apart once, floats, and scrolling lays it back down.
+   Each piece: file, place on the plate (x,y,width of 1500), resting turn, then where it floats
+   on a wide screen and on a phone (x,y as a share of the stage), size when lifted, turn, in front of the name? */
 const hero=$('.hero');
 if(hero&&!calm){
-  const cv=$('#film'),cx=cv.getContext('2d'),sp=$('#sparks'),sx=sp.getContext('2d'),dir=small?'m':'d',N=small?49:73,fr=Array(N);
-  let W=0,H=0,cur=0,want=0,drawn=-1,live=true;
-  const size=()=>{const r=Math.min(devicePixelRatio||1,small?2:1.5);W=innerWidth;H=$('.stage').clientHeight;for(const c of[cv,sp]){c.width=W*r;c.height=H*r}sx.setTransform(r,0,0,r,0,0);drawn=-1};
-  const load=i=>new Promise(d=>{if(fr[i])return d();const im=new Image;im.onload=()=>{fr[i]=im;drawn=-1;d()};im.onerror=d;im.src=`frames/${dir}/${String(i+1).padStart(3,'0')}.webp`});
-  (async()=>{ /* coarse pass first so scrubbing works early, then fill in */
-    for(const step of[12,4,2,1]){const q=[];for(let i=0;i<N;i+=step)if(!fr[i])q.push(i);
-      await Promise.all(Array.from({length:6},async()=>{while(q.length)await load(q.shift())}))}})();
-  const near=i=>{for(let d=0;d<N;d++){if(fr[i-d])return i-d;if(fr[i+d])return i+d}return -1};
-  const A=$('.beat.a'),B=$('.beat.b'),C=$('.beat.c'),cue=$('.cue'),fuse=$('.fuse');
-  const show=(el,o,y)=>{el.style.opacity=o;el.style.transform=`translateY(${y}px)`;el.style.visibility=o<.02?'hidden':''};
-  const parts=[];let mx=-1e3,my=-1e3,pmx=0;
-  const spark=(x,y,b)=>parts.push({x,y,vx:(Math.random()-.5)*b,vy:-1-Math.random()*3.2,l:1,d:.005+Math.random()*.014,s:.7+Math.random()*1.9});
-  $('.stage').addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY-$('.stage').getBoundingClientRect().top;const v=Math.abs(mx-pmx);pmx=mx;if(cur<.45)for(let i=0;i<Math.min(4,v/9);i++)spark(mx,my,4)});
-  let t0=0;const tick=()=>{if(!live)return;requestAnimationFrame(tick);const t1=performance.now(),dt=Math.min(.1,(t1-t0)/1e3);t0=t1;
-    want=clamp(scrollY/(hero.offsetHeight-H));cur+=(want-cur)*(1-Math.exp(-dt*10));if(Math.abs(want-cur)<.0004)cur=want;
-    const f=near(Math.round(ramp(cur,.04,.9)*(N-1)));
-    if(f>=0&&f!==drawn){const im=fr[f],k=Math.max(cv.width/im.width,cv.height/im.height),w=im.width*k,h=im.height*k;cx.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h);drawn=f}
-    const a=1-ramp(cur,.1,.24);show(A,a,-(1-a)*90);
-    const b=Math.min(ramp(cur,.3,.38),1-ramp(cur,.52,.62));show(B,b,(1-ramp(cur,.3,.38))*40-ramp(cur,.52,.62)*50);
-    const c=ramp(cur,.84,.94);show(C,c,(1-c)*50);cue.style.opacity=1-ramp(cur,.7,.8);cue.style.visibility=cur>.8?'hidden':'';fuse.style.transform=`scaleX(${cur})`;
-    sx.clearRect(0,0,W,H);const heat=1-ramp(cur,.16,.5);
-    if(heat>0&&parts.length<150&&Math.random()<.55*heat)spark(W*(.12+Math.random()*.72),H*(.72+Math.random()*.25),1.6);
-    sx.globalCompositeOperation='lighter';
-    for(let i=parts.length;i--;){const p=parts[i];p.l-=p.d;if(p.l<=0||p.y<-20){parts.splice(i,1);continue}
-      const dx=p.x-mx,dy=p.y-my,q=dx*dx+dy*dy;if(q<16e3){const g=(1-q/16e3)*.9;p.vx+=dx/Math.sqrt(q+1)*g;p.vy+=dy/Math.sqrt(q+1)*g*.5}
-      p.vx+=(Math.random()-.5)*.24;p.vx*=.985;p.vy=p.vy*.99-.012;p.x+=p.vx;p.y+=p.vy;
-      sx.strokeStyle=`rgba(255,${110+110*p.l|0},${50*p.l|0},${p.l})`;sx.lineWidth=p.s;sx.lineCap='round';sx.beginPath();sx.moveTo(p.x,p.y);sx.lineTo(p.x-p.vx*2.6,p.y-p.vy*2.6);sx.stroke()}
-    if(snd)snd.volume=clamp(1-ramp(cur,.2,.6))};
-  let snd=null;const sb=$('#snd');
-  sb.onclick=()=>{if(!snd){snd=new Audio('img/sizzle.mp3');snd.loop=true}const on=snd.paused;on?snd.play().catch(()=>{}):snd.pause();sb.textContent=on?'Quiet the grill':'Hear the grill';sb.setAttribute('aria-pressed',on)};
-  let lastW=0;addEventListener('resize',()=>{if(innerWidth!==lastW||!small)size();lastW=innerWidth});size();
-  new IntersectionObserver(([e])=>{const was=live;live=e.isIntersecting;if(live&&!was)tick();if(!live&&snd&&!snd.paused)sb.click()}).observe(hero);tick();
-}else if(hero){$('.cue').remove();$('.fuse').remove()}
-
-/* story: words ignite as they pass */
-const say=$('.say');
-if(say){say.innerHTML=say.textContent.trim().split(/\s+/).map(w=>w[0]==='*'?`<w class="hot">${w.slice(1)}</w>`:`<w>${w}</w>`).join(' ');
-  const ws=$$('w',say);if(calm)ws.forEach(w=>w.classList.add('lit'));else{const f=()=>{const r=say.getBoundingClientRect(),k=clamp((innerHeight*.82-r.top)/(r.height+innerHeight*.32))*ws.length;ws.forEach((w,i)=>w.classList.toggle('lit',i<k))};addEventListener('scroll',f,{passive:true});f()}}
+  const P=[
+   ['bread2',790,230,310,0, .275,.27, .17,.15, 1.25,-24,0],['bread3',1080,300,375,0, .755,.26, .80,.21, 1.2,20,0],
+   ['parsley1',1015,380,165,14, .60,.15, .56,.11, 1.15,46,0],['meat1',665,465,232,0, .405,.44, .33,.42, 1.2,-16,1],
+   ['meat3',850,560,240,0, .585,.40, .67,.385, 1.25,22,1],['meat2',600,670,232,0, .20,.56, .15,.55, 1.1,-38,1],
+   ['tomato1',430,395,190,0, .345,.13, .38,.205, 1.1,-28,0],['lemon',1160,505,290,82, .845,.52, .86,.53, .9,118,1],
+   ['pepper',880,765,555,0, .70,.57, .60,.545, .92,-20,1],['tomato2',1210,690,205,0, .895,.20, .90,.38, 1,30,0],
+   ['mint1',405,725,150,-6, .125,.33, .10,.33, 1.15,-52,0],['pom1',660,830,66,0, .475,.18, .50,.27, 1.1,60,1],
+   ['pom1',380,625,64,40, .505,.55, .42,.60, 1.1,-50,1],['pist1',475,775,64,20, .665,.13, .245,.285, 1.15,80,1],
+   ['pist2',520,920,58,0, .315,.60, .73,.09, 1.15,-70,1]];
+  const st=$('.stage'),bd=$('.board'),full=$('.full',bd),els=P.map(a=>{const i=new Image;i.src=`img/lift/${a[0]}.webp`;i.alt='';i.className='bit';i.style.zIndex=a[11]?4:2;i.style.opacity=0;st.appendChild(i);return i});
+  let W,H,B,bx,by,cur=0,px=0,py=0,qx=0,qy=0,t0=0,start=0,live=true,ready=false;
+  const size=()=>{W=st.clientWidth;H=st.clientHeight;B=bd.offsetWidth;bx=bd.offsetLeft;by=bd.offsetTop;P.forEach((a,i)=>els[i].style.width=a[3]/1500*B+'px')};
+  const soft=v=>v*v*v*(v*(v*6-15)+10);
+  if(matchMedia('(hover:hover)').matches)st.addEventListener('pointermove',e=>{px=e.clientX/W-.5;py=e.clientY/H-.5});
+  const tick=now=>{if(!live)return;requestAnimationFrame(tick);const dt=Math.min(.1,(now-t0)/1e3);t0=now;if(!ready)return;if(!start)start=now;
+    const want=clamp(scrollY/(hero.offsetHeight-H)/.86);cur+=(want-cur)*(1-Math.exp(-dt*9));qx+=(px-qx)*(1-Math.exp(-dt*3));qy+=(py-qy)*(1-Math.exp(-dt*3));
+    const up=Math.min(clamp((now-start-900)/2800),1-cur),nar=W<=820;
+    full.style.opacity=1-ramp(up,.03,.13);
+    P.forEach((a,i)=>{const lag=(i*7%P.length)/P.length*.16,k=soft(ramp(up,.08+lag,.84+lag)),s=1+(a[9]*(nar?1:.92)-1)*k,w=a[3]/1500*B;
+      const x0=bx+a[1]/1500*B,y0=by+a[2]/1500*B,d=.5+a[3]/420,t=now/1e3+i*1.7;
+      const x=x0+((nar?a[7]:a[5])*W-x0)*k+(Math.sin(t*.42)*4-qx*16*d)*k,y=y0+((nar?a[8]:a[6])*H-y0)*k+(Math.sin(t*.55)*6-qy*12*d)*k;
+      els[i].style.opacity=ramp(up,0,.03);els[i].style.transform=`translate3d(${x-w/2}px,${y-w*els[i].naturalHeight/els[i].naturalWidth/2}px,0) rotate(${a[4]+(a[10]-a[4])*k+Math.sin(t*.38)*1.6*k}deg) scale(${s})`})};
+  addEventListener('resize',size);size();
+  Promise.all([full,...els].map(i=>i.decode().catch(()=>{}))).then(()=>{size();ready=true});
+  new IntersectionObserver(([e])=>{const was=live;live=e.isIntersecting;if(live&&!was)requestAnimationFrame(tick)}).observe(hero);requestAnimationFrame(tick);
+}
 
 /* turntable */
 const wh=$('.wheel');
 if(wh){
-  const D=[['pirzola','Pirzola','Lamb chops, sauteed potatoes, grilled pepper and tomato, gravy.','28.50','#c6d0ab'],['baklava','Baklava','Traditional Turkish pastry, honey syrup, pistachio, a scoop of vanilla ice cream.','9.45','#dcc684'],['seabass','Seabass','Grilled wild sea bass fillet, spiced new potatoes, broccoli.','27.50','#b9cdc6'],['tavuk','Tavuk Shish','Chicken breast cubes, grilled peppers and tomato, cacik.','24.50','#e5b78d'],['humus','Humus','Chickpeas, tahini, olive oil, lemon juice and garlic, with bread.','8.95','#e4d7b2'],['kofte','Yogurtlu Kofte','Charcoal lamb skewers, tomato sauce, yoghurt, peppers, tomato.','25.50','#dda084'],['kalamari','Kalamari','Deep fried squid, rocket, tartar sauce.','10.95','#c9d8b4'],['mousakka','Mousakka','Aubergine, peppers, potato, courgette and minced lamb under a bechamel and cheddar gratin.','24.00','#e3b36f'],['falafel','Falafel','Chickpea, broad bean and mixed vegetable fritters with humus.','8.95','#d3cf9b'],['lentil','Lentil Soup','Traditional Anatolian spiced red lentil soup, with bread.','8.45','#e9c879'],['kazandibi','Kazandibi','Caramelised mastic milk pudding, cinnamon, vanilla ice cream.','8.95','#cfc2ae']];
+  const D=[['pirzola','Pirzola','Lamb chops, sauteed potatoes, grilled pepper and tomato, gravy.','28.50'],['baklava','Baklava','Traditional Turkish pastry, honey syrup, pistachio, a scoop of vanilla ice cream.','9.45'],['seabass','Seabass','Grilled wild sea bass fillet, spiced new potatoes, broccoli.','27.50'],['tavuk','Tavuk Shish','Chicken breast cubes, grilled peppers and tomato, cacik.','24.50'],['humus','Humus','Chickpeas, tahini, olive oil, lemon juice and garlic, with bread.','8.95'],['kofte','Yogurtlu Kofte','Charcoal lamb skewers, tomato sauce, yoghurt, peppers, tomato.','25.50'],['kalamari','Kalamari','Deep fried squid, rocket, tartar sauce.','10.95'],['mousakka','Mousakka','Aubergine, peppers, potato, courgette and minced lamb under a bechamel and cheddar gratin.','24.00'],['falafel','Falafel','Chickpea, broad bean and mixed vegetable fritters with humus.','8.95'],['lentil','Lentil Soup','Traditional Anatolian spiced red lentil soup, with bread.','8.45'],['kazandibi','Kazandibi','Caramelised mastic milk pudding, cinnamon, vanilla ice cream.','8.95']];
   const n=D.length,dish=$('.dish'),els=D.map(([k,t])=>{const p=document.createElement('div');p.className='plate';p.innerHTML=`<img src="img/plate-${k}.webp" alt="" width="1000" height="1000" draggable="false">`;wh.insertBefore(p,dish);return p});
   let pos=calm?0:-1.4,to=0,at=0,W,H,S,run=false;
   const step=.62;
   const lay=()=>{const nar=W<=820,R=nar?W*1.02:H*.98,cx=nar?W*.5:W*.735+R,cy=nar?64+S/2+R:H*.52,base=nar?-Math.PI/2:Math.PI;
     els.forEach((p,i)=>{let d=((i-pos)%n+n*1.5)%n-n/2;const a=base+(nar?1:-1)*d*step,k=1-Math.min(1,Math.abs(d))*.44;
       const x=cx+Math.cos(a)*R-S/2,y=cy+Math.sin(a)*R-S/2;p.style.visibility=Math.abs(d)>3?'hidden':'';p.style.zIndex=Math.abs(d)<.5?2:1;
-      p.style.transform=`translate(${x}px,${y}px) scale(${k}) rotate(${d*(nar?120:-120)}deg)`})};
+      p.style.transform=`translate(${x}px,${y}px) scale(${k}) rotate(${d*(nar?36:-36)}deg)`})};
   const size=()=>{W=wh.clientWidth;H=wh.clientHeight;S=W<=820?Math.min(W*.8,H*.45):Math.min(H*.84,W*.5);wh.style.setProperty('--s',S+'px');lay()};
   const go=()=>{if(run)return;run=true;let t0=performance.now();const f=()=>{const t1=performance.now();pos+=(to-pos)*(calm?1:1-Math.exp(-Math.max(8,t1-t0)/170));t0=t1;lay();if(Math.abs(to-pos)>.001||drag)requestAnimationFrame(f);else{pos=to;lay();run=false}};f()};
-  const set=v=>{to=v;const i=((Math.round(to)%n)+n)%n;if(i!==at){at=i;const[,t,d,p,c]=D[i];dish.innerHTML=`<h3>${t}</h3><p>${d}</p><b>${p}</b>`;dish.classList.remove('swap');void dish.offsetWidth;dish.classList.add('swap');wh.style.setProperty('--tint',c)}go()};
+  const set=v=>{to=v;const i=((Math.round(to)%n)+n)%n;if(i!==at){at=i;const[,t,d,p]=D[i];dish.innerHTML=`<h3>${t}</h3><p>${d}</p><b>${p}</b>`;dish.classList.remove('swap');void dish.offsetWidth;dish.classList.add('swap');}go()};
   let drag=null;
   wh.addEventListener('pointerdown',e=>{if(e.target.closest('a,button')||e.button)return;drag={x:e.clientX,y:e.clientY,v:to,id:e.pointerId,on:false}});
   addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const nar=W<=820,dx=e.clientX-drag.x,dy=e.clientY-drag.y,m=nar?dx:(Math.abs(dy)>Math.abs(dx)?dy:dx);

@@ -33,7 +33,7 @@ def gal(k,t):
     return f'<button data-f="img/{k}.webp"><img src="img/{f.name}" width="{w}" height="{h}" loading="lazy" alt="{t}"></button>'
 AMTS=''.join(a(t,'https://www.barakarestaurant.co.uk/deposit') for t in('£100','£150','£200','£250','£300','Other'))
 def fill(t):
-    for k,v in dict(HEADER=HEADER,FOOTER=FOOTER,BOOK=BOOK,GALLERY=''.join(gal(*g) for g in GAL),AMTS=AMTS).items(): t=t.replace('{{%s}}'%k,v)
+    for k,v in dict(LOGO=LOGO.replace('role="img" aria-label="Baraka"','aria-hidden="true"'),HEADER=HEADER,FOOTER=FOOTER,BOOK=BOOK,GALLERY=''.join(gal(*g) for g in GAL),AMTS=AMTS).items(): t=t.replace('{{%s}}'%k,v)
     return t
 (R/'index.html').write_text(fill((S/'index.src.html').read_text()))
 
@@ -69,9 +69,9 @@ body=''.join(f'<div role="tabpanel" id="{m[0]}" aria-labelledby="t-{m[0]}"{" hid
 (R/'menu.html').write_text(f'''<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Menus | Baraka, Broadgate London</title><meta name="description" content="Baraka's à la carte, dessert, bar, drinks and Christmas menus with prices and allergens.">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#120c08"><link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="style.css"></head><body class="menupage">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#f4f3ef"><link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="style.css"></head><body class="menupage">
 <a class="skip" href="#main">Skip to content</a>
-{HEADER}<main id="main"><div class="mhead"><h1>Menus</h1><p class="lede">Prices in pounds, VAT included. Tell us about any allergy before you order.</p><img src="img/plate-kazandibi.webp" width="1000" height="1000" alt=""></div>
+{HEADER}<main id="main"><div class="mhead"><h1>Menus</h1><p class="lede">Prices in pounds, VAT included. Tell us about any allergy before you order.</p></div>
 <div class="tools"><div class="mtabs" role="tablist" aria-label="Menus">{tabs}</div>
 <div class="filt"><input type="search" id="q" placeholder="Find a dish" aria-label="Find a dish or ingredient"><button data-f="veg" aria-pressed="false">Vegetarian</button><button data-f="VF" aria-pressed="false">Vegan</button><button data-f="G" aria-pressed="false">No gluten</button><button data-f="D" aria-pressed="false">No dairy</button><button data-f="N" aria-pressed="false">No nuts</button></div></div>
 <div class="mbody">{body}<p class="none" role="status" hidden>Nothing on this menu matches. Clear a filter or try another menu.</p>
