@@ -69,7 +69,7 @@ body=''.join(f'<div role="tabpanel" id="{m[0]}" aria-labelledby="t-{m[0]}"{" hid
 (R/'menu.html').write_text(f'''<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Menus | Baraka, Broadgate London</title><meta name="description" content="Baraka's à la carte, dessert, bar, drinks and Christmas menus with prices and allergens.">
-<meta name="theme-color" content="#120c08"><link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="style.css"></head><body class="menupage">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#120c08"><link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="style.css"></head><body class="menupage">
 <a class="skip" href="#main">Skip to content</a>
 {HEADER}<main id="main"><div class="mhead"><h1>Menus</h1><p class="lede">Prices in pounds, VAT included. Tell us about any allergy before you order.</p><img src="img/plate-kazandibi.webp" width="1000" height="1000" alt=""></div>
 <div class="tools"><div class="mtabs" role="tablist" aria-label="Menus">{tabs}</div>

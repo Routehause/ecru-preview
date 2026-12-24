@@ -12,3 +12,4 @@ Static site, no dependencies. Open `index.html` through any web server.
 - Confirm brandy prices. The drinks and dessert menus disagree (Hennessy XO 12.50 and 23.45, Remy Martin 1738 10.50 and 10.25, others).
 - Confirm allergens. Where printed menus disagreed, the stricter marking is used: lunch and Christmas tagine, lunch artichoke stew, bar icli kofte.
 - Booking, ordering, deposit and the 360 tour link to the current live pages.
+- Remove the `noindex` tag from `source/index.src.html` and `source/build.py`, and update the `og:` addresses. The demo is hidden from search engines on purpose.
