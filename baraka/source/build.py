@@ -6,7 +6,7 @@ S=Path(__file__).parent;R=S.parent
 BOOK='https://www.barakarestaurant.co.uk/book-a-table/'
 LOGO=(R/'img/logo.svg').read_text().replace('<svg','<svg role="img" aria-label="Baraka"',1)
 e=html.escape
-BIG=[('About us','index.html#about','london'),('Menu','menu.html','meze'),('The restaurant','index.html#rooms','dining'),('Events','index.html#events','event'),('Gallery','index.html#gallery','bar'),('Online order','index.html#order','takeaway'),('Contact','index.html#contact','front')]
+BIG=[('About us','index.html#about','london'),('Menu','menu.html','mixedgrill'),('The restaurant','index.html#rooms','dining'),('Events','index.html#events','event'),('Gallery','index.html#gallery','bar'),('Online order','index.html#order','charcoal'),('Contact','index.html#contact','front')]
 SMALL=[('Christmas','menu.html#christmas'),('Dessert','menu.html#dessert'),('Bar menu','menu.html#bar'),('Drinks','menu.html#drinks'),('Local delivery','index.html#order'),('360 tour','https://www.barakarestaurant.co.uk/360-degree/'),('Pay deposit','index.html#deposit'),('Join team','index.html#join'),('Feedback','index.html#feedback'),('Call 020 3984 3030','tel:+442039843030')]
 def a(t,h,x=''):
     return f'<a href="{h}"{x}'+(' target="_blank" rel="noopener"' if h.startswith('http') else '')+f'>{t}</a>'
@@ -16,12 +16,12 @@ HEADER=f'''<header class="top"><a class="logo" href="index.html" aria-label="Bar
 <dialog class="over" aria-label="Site menu"><div class="list"><div class="bar"><span class="logo" style="width:150px">{LOGO}</span><button class="close">Close</button></div>
 <ul class="big">{''.join('<li>'+a(t,h,f' data-p="{p}"')+'</li>' for t,h,p in BIG)}</ul>
 <div class="small">{''.join(a(t,h) for t,h in SMALL)}</div></div>
-<div class="pic" aria-hidden="true">{''.join(f'<img data-src="img/{p}{"" if p in("meze","takeaway") else "-s"}.webp" data-k="{p}" alt="">' for _,_,p in BIG)}</div></dialog>'''
+<div class="pic" aria-hidden="true">{''.join(f'<img data-src="img/{p}-s.webp" data-k="{p}" alt="">' for _,_,p in BIG)}</div></dialog>'''
 FOOTER=f'''<footer><div class="cols"><div><p>Unit 4, 1 Finsbury Avenue<br>Broadgate, London EC2M&nbsp;2PF</p><p style="margin-top:16px"><a href="tel:+442039843030">020 3984 3030</a><br><a href="mailto:info@barakarestaurant.co.uk">info@barakarestaurant.co.uk</a></p></div>
 <ul>{''.join('<li>'+a(t,h)+'</li>' for t,h,_ in BIG)}</ul><ul>{''.join('<li>'+a(t,h)+'</li>' for t,h in SMALL[:5])}</ul><ul>{''.join('<li>'+a(t,h)+'</li>' for t,h in SMALL[5:9])}</ul></div>
 <div class="mark">{LOGO}</div><small>Food may contain traces of allergens. Please ask the manager for full allergen information. Prices include VAT, and an optional 13.5% gratuity is added to the bill.</small></footer>
 <div class="dock">{a('Call','tel:+442039843030')}{a('Menu','menu.html')}{a('Book a table',BOOK)}</div>'''
-GAL=[('dining','The dining room'),('griller','Skewers on the charcoal'),('meze','Meze to share'),('bar','The bar'),('sucuk','Grilled sucuk'),('front','The entrance on Finsbury Avenue'),('breakfast','Breakfast at Baraka'),('table','A corner table'),('kitchen','Beside the open kitchen'),('beetroot','Beetroot and feta salad'),('nibbles','Meze in copper pans'),('inside','High tables'),('penne','Vegetable penne'),('aperatif','Turkish breakfast plate'),('terrace','The terrace'),('choccake','Chocolate cake')]
+GAL=[('dining','The dining room'),('lambchop','Lamb chops with gravy'),('mixedgrill','Mixed grill'),('bar','The bar'),('sucuk','Grilled sucuk'),('front','The entrance on Finsbury Avenue'),('breakfast','Breakfast at Baraka'),('table','A corner table'),('kitchen','Beside the open kitchen'),('beetroot','Beetroot and feta salad'),('copper','Meze in copper pans'),('inside','High tables'),('charcoal','Skewers on the charcoal'),('penne','Vegetable penne'),('aperatif','Turkish breakfast plate'),('terrace','The terrace'),('choccake','Chocolate cake')]
 from struct import unpack
 def size(p):
     b=p.read_bytes()[:40];k=b[12:16]
