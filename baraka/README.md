@@ -5,7 +5,10 @@ Static site, no dependencies. Open `index.html` through any web server.
 - **Change a dish or price:** edit `source/menu.txt`, then run `python3 source/build.py`. The ten dishes on the turntable at the top of the homepage are listed in `site.js` (search for `pirzola`).
 - **Change homepage text:** edit `source/index.src.html`, then run the same command. Do not edit `index.html` or `menu.html` directly.
 - The turntable moves on every five seconds until someone touches it.
-- Christmas content shows from 1 November to 2 January only.
+- The long table under Menus is set out in `source/build.py` (`SPOT` for plates, `PANEL` for large photos). Names and prices come from `source/menu.txt`.
+- The walk through the restaurant is the `.walk` section in `source/index.src.html`: one photo and one button per room, in the same order.
+- Christmas (lights, snow, the green section and its header link) shows from 1 November to 2 January only, and disappears by itself.
+- For visitors who turn motion off, the table scrolls sideways, the rooms become buttons, and there is no snow.
 
 ## Before this goes live
 - Food photos are the restaurant's own, enlarged, brightened and cut out. No dish was redrawn. The kitchen should still confirm they match what is served today.

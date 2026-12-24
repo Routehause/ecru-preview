@@ -21,7 +21,7 @@ FOOTER=f'''<footer><div class="cols"><div><p>Unit 4, 1 Finsbury Avenue<br>Broadg
 <ul>{''.join('<li>'+a(t,h)+'</li>' for t,h,_ in BIG)}</ul><ul>{''.join('<li>'+a(t,h)+'</li>' for t,h in SMALL[:5])}</ul><ul>{''.join('<li>'+a(t,h)+'</li>' for t,h in SMALL[5:9])}</ul></div>
 <div class="mark">{LOGO}</div><small>Food may contain traces of allergens. Please ask the manager for full allergen information. Prices include VAT, and an optional 13.5% gratuity is added to the bill.</small></footer>
 <div class="dock">{a('Call','tel:+442039843030')}{a('Menu','menu.html')}{a('Book a table',BOOK)}</div>'''
-GAL=[('dining','The dining room'),('lambchop','Lamb chops with gravy'),('mixedgrill','Mixed grill'),('bar','The bar'),('sucuk','Grilled sucuk'),('front','The entrance on Finsbury Avenue'),('breakfast','Breakfast at Baraka'),('table','A corner table'),('kitchen','Beside the open kitchen'),('beetroot','Beetroot and feta salad'),('copper','Meze in copper pans'),('inside','High tables'),('charcoal','Skewers on the charcoal'),('penne','Vegetable penne'),('aperatif','Turkish breakfast plate'),('terrace','The terrace'),('choccake','Chocolate cake')]
+GAL=[('breakfast','Breakfast at Baraka'),('lambchop','Lamb chops with gravy'),('table','A corner table'),('beetroot','Beetroot and feta salad'),('aperatif','Turkish breakfast plate'),('copper','Meze in copper pans'),('penne','Vegetable penne'),('margarita','A mango cocktail'),('mixedgrill','Mixed grill'),('choccake','Chocolate cake'),('sucuk','Grilled sucuk'),('baklava','Baklava')]
 from struct import unpack
 def size(p):
     b=p.read_bytes()[:40];k=b[12:16]
@@ -35,7 +35,10 @@ AMTS=''.join(a(t,'https://www.barakarestaurant.co.uk/deposit') for t in('£100',
 def fill(t):
     for k,v in dict(LOGO=LOGO.replace('role="img" aria-label="Baraka"','aria-hidden="true"'),HEADER=HEADER,FOOTER=FOOTER,BOOK=BOOK,GALLERY=''.join(gal(*g) for g in GAL),AMTS=AMTS).items(): t=t.replace('{{%s}}'%k,v)
     return t
-(R/'index.html').write_text(fill((S/'index.src.html').read_text()))
+
+# dishes with a photo: menu name -> (image, cut out plate or plain photo)
+PHOTOS={'Humus':('humus',1),'Grilled Sucuk':('sucuk',1),'Falafel':('falafel',1),'Kalamari':('kalamari',1),'Lentil Soup':('lentil',1),'Pirzola':('pirzola',1),'Tavuk Shish':('tavuk',1),'Yogurtlu Kofte':('kofte',1),'Mousakka':('mousakka',1),'Kazandibi':('kazandibi',1),'Chocolate Cake':('choccake',1),'Beetroot & Feta Salad':('beetroot',1),'Vegetable Penne':('penne',1),'Mixed Grill':('mixedgrill',0),'Baklava':('baklava',0)}
+seen=set()
 
 NAMES=dict(G='Gluten',D='Dairy',N='Nuts',V='Vegetarian',VF='Vegan')
 menus=[]
@@ -56,7 +59,11 @@ def dish(d,cols,drink=False):
     n,t,p,desc=d;ts=t.split();ps=p.split('/') if p else []
     g=f' <span class="g">'+' '.join(f'<abbr title="{NAMES[x]}">{x}</abbr>' for x in ts)+'</span>' if ts else ''
     pr=f'<span class="pr">{"".join(price(x) for x in ps)}</span>' if ps else ''
-    return f'<li data-t="{'?' if drink else ' '.join(sorted(set(ts)|set(re.findall(r'[(]([GDN])[)]',desc))))}" data-s="{e((n+" "+desc).lower())}"><div class="n"><h3>{e(n)}{g}</h3>{pr}</div>'+(f'<p class="d">{e(desc)}</p>' if desc else '')+'</li>'
+    ph=PHOTOS.get(n);th=id_=''
+    if ph and p:
+        th=f'<button class="th" data-p="{"plate-" if ph[1] else ""}{ph[0]}" aria-label="See the {e(n)}"><img src="img/t-{ph[0]}.webp" width="160" height="160" loading="lazy" alt=""></button>'
+        if n not in seen: seen.add(n);id_=f' id="d-{ph[0]}"'
+    return f'<li{id_}{" class=has" if th else ""} data-t="{'?' if drink else ' '.join(sorted(set(ts)|set(re.findall(r'[(]([GDN])[)]',desc))))}" data-s="{e((n+" "+desc).lower())}">{th}<div class="n"><h3>{e(n)}{g}</h3>{pr}</div>'+(f'<p class="d">{e(desc)}</p>' if desc else '')+'</li>'
 def sec(s):
     (n,note,x),ds=s;cols=x.split('/') if x and x!='set' else [];multi=len(cols)>1
     if x!='set':
@@ -76,5 +83,24 @@ body=''.join(f'<div role="tabpanel" id="{m[0]}" aria-labelledby="t-{m[0]}"{" hid
 <div class="filt"><input type="search" id="q" placeholder="Find a dish" aria-label="Find a dish or ingredient"><button data-f="veg" aria-pressed="false">Vegetarian</button><button data-f="VF" aria-pressed="false">Vegan</button><button data-f="G" aria-pressed="false">No gluten</button><button data-f="D" aria-pressed="false">No dairy</button><button data-f="N" aria-pressed="false">No nuts</button></div></div>
 <div class="mbody">{body}<p class="none" role="status" hidden>Nothing on this menu matches. Clear a filter or try another menu.</p>
 <p class="keys">G gluten, D dairy, N nuts, V vegetarian, VF vegan. Filters use the letters printed on our menu, including any marked accompaniment, and are a guide only: food may contain traces of allergens. Ask the manager for full allergen information or {a('open the allergen guide','https://www.barakarestaurant.co.uk/Menu/Food_Allergen_Menu.pdf')}. An optional 13.5% gratuity is added to the final bill. 125ml wine is available on request.</p></div></main>
-{FOOTER}<script src="site.js"></script></body></html>''')
+{FOOTER}<dialog class="look" aria-label="Photo of the dish"><img alt=""><h2></h2><p></p><button data-x>Close</button></dialog><script src="site.js"></script></body></html>''')
+
+# the long table on the homepage. Positions are in hundredths of the screen height: centre x, centre y, size, label b(elow) or r(ight)
+PRICE={d[0]:d[2] for _,ss in menus for _,ds in ss for d in ds if d[2]}
+SPOT=[('meze','Humus',74,37,52,'b'),('','Grilled Sucuk',122,26,33,'r'),('','Falafel',130,64,33,'r'),('','Kalamari',200,37,50,'b'),('','Beetroot & Feta Salad',246,26,33,'r'),('','Lentil Soup',254,64,33,'r'),
+('','Pirzola',411,38,56,'b'),('','Tavuk Shish',460,26,33,'r'),('','Yogurtlu Kofte',468,64,33,'r'),('','Mousakka',541,37,50,'b'),('','Vegetable Penne',592,37,42,'b'),('','Kazandibi',712,26,33,'r'),('','Chocolate Cake',720,64,33,'r')]
+PANEL=[('grill','Charcoal grill','Mixed Grill, '+PRICE['Mixed Grill'],'mixedgrill',304,70,'62%','d-mixedgrill'),('dessert','Dessert','Baklava, '+PRICE['Baklava'],'baklava',624,64,'44%','d-baklava'),('drinks','Drinks','Cocktails, Cappadocian wine, raki','margarita',772,64,'62%','drinks'),('bar','Bar menu','Nibbles, and boards to share','copper',837,64,'50%','bar')]
+def spot(c,n,x,y,s,l):
+    k=PHOTOS[n][0]
+    return x-s/2,f'<a class="pl {l}"{f' data-c="{c}"' if c else ''} href="menu.html#d-{k}" draggable="false" style="--x:{x};--y:{y};--w:{s}"><img src="img/plate-{k}-s.webp" width="720" height="720" loading="lazy" alt="" draggable="false"><span><b>{e(n)}</b>{PRICE[n]}</span></a>'
+def panel(c,h,p,k,x,w,pos,href):
+    return x,f'<a class="pn" data-c="{c}" href="menu.html#{href}" draggable="false" style="--x:{x};--w:{w}"><img src="img/{k}.webp" srcset="img/{k}-s.webp 900w,img/{k}.webp 1800w" sizes="150vh" loading="lazy" alt="" draggable="false" style="object-position:{pos} 50%"><span><b>{h}</b>{p}</span></a>'
+TABLE=''.join(h for _,h in sorted([spot(*s) for s in SPOT]+[panel(*p) for p in PANEL]))
+xm=dict((m[0],s) for m,s in menus)['christmas']
+def xmas(i):
+    (n,note,_),ds=xm[i];_,ms=xm[i+1];n=n.split(',')[0]
+    names=lambda q:', '.join(e(d[0]) for d in q)
+    return f'<div><h3>{e(n)}</h3><b>{e(note)}</b><p><i>To start</i>{names(ds)}</p><p><i>Then</i>{names(ms)}</p></div>'
+XMAS=xmas(0)+xmas(2)
+(R/'index.html').write_text(fill((S/'index.src.html').read_text()).replace('{{TABLE}}',TABLE).replace('{{XMAS}}',XMAS))
 print('built',sum(len(d) for _,ss in menus for _,d in ss),'lines')
