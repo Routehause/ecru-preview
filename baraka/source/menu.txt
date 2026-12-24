@@ -1,0 +1,389 @@
+# BARAKA MENUS. Edit this file, then run:  python3 baraka/source/build.py
+#
+# == id | Tab name | intro          starts a menu
+# -- Section | note | columns       starts a section
+# Dish | tags | price | description one dish per line
+#
+# tags: G gluten, D dairy, N nuts, V vegetarian, VF vegan
+# several prices are separated with /  and match the section's columns
+
+== a-la-carte | À la carte | Meze to share, then the charcoal grill.
+-- Baraka Express All Day Meze | 22.50 | set
+Humus | VF
+Cacik | D V
+Kisir | G VF
+Tabbouleh | G VF
+Patlican Soslu | VF
+Sucuk |
+Falafel | VF
+Sigara Borek | G D V
+Bread | G V
+-- Lunch Menu, starter | 28.95 with a main | set
+Lentil Soup | D V
+Cacik | D V
+Humus | VF
+Tabbouleh | G VF
+Kisir | G VF
+-- Lunch Menu, main | 28.95 with a starter | set
+Chicken Shish | D
+Artichoke Stew | G VF
+Lamb Kofte |
+Lamb Tagine | N D G
+Hellim & Aubergine Gratin | G D N V
+-- Cold starters
+Olives | VF | 5.95 | Anatolian pitted green olives, red pepper, oregano
+Humus | VF | 8.95 | Chickpeas, tahini, olive oil, lemon juice, garlic, with bread (G)
+Tabbouleh | G VF | 8.95 | Parsley, mint, crushed wheat, tomato, onion, pomegranate
+Cacik | D V | 8.95 | Homemade yoghurt, cucumber, mint, olive oil, bread (G)
+Muhammara | G N V | 8.95 | Roasted red pepper, chilli and walnut dip, olive oil, pomegranate, bread (G)
+Patlican Soslu | VF | 9.45 | 12 hours marinated aubergine, mixed pepper, onion, baked in tomato sauce
+Dolma | VF | 9.45 | Hand rolled vine leaves stuffed with rice, raisins and herbs
+Babaganoush | V | 9.45 | Smoked aubergine, olive oil, lemon, garlic, bread (G)
+Beetroot & Feta Salad | D V | 9.95 | Beetroot, feta, olive oil, salad dressing
+Mozzarella Salad | D G N V | 9.95 | Fresh mozzarella, cherry tomatoes, basil pesto, balsamic
+Kisir | G VF | 8.95 | Crushed wheat, herbs, tomato, spring onion, pomegranate juice
+Enginar | VF | 9.95 | Artichoke hearts braised in olive oil, carrot, potato, peas
+Octopus | | 12.95 | Octopus, onion, olives, olive oil
+Seared Tuna | N G | 12.95 | Black pepper seared tuna, moli-onion with walnut oil and soya sauce
+-- Hot starters
+Lentil Soup | D V | 8.45 | Traditional Anatolian spiced red lentil soup, bread (G)
+Sigara Borek | G D V | 8.95 | Hand rolled pastry, feta, fresh herbs
+Falafel | VF | 8.95 | Chickpea, broad bean and mixed vegetable fritters with humus
+Hellim | D V | 10.45 | Cypriot halloumi, leaves, cherry tomato
+Honey Goat's Cheese | G D N V | 11.95 | Roasted goat's cheese, honey, pomegranate sauce, leaves, hazelnut
+Kalamari | G | 10.95 | Deep fried squid, rocket, tartar sauce. Contains mustard
+Karides Tava | D | 10.95 | Sauteed prawns, tomato, spring onion, garlic. Chilli and dairy free options on request
+Grilled Sucuk | | 9.95 | Charcoal grilled Turkish beef sausage
+Ciger Tava | G D | 10.95 | Seared lamb liver, sumac, red onion, parsley. Dairy free on request
+Icli Kofte | G D N | 10.45 | Fried minced lamb, fresh herbs and pine nut, wrapped with bulgur
+-- Charcoal grill
+Kuzu Shish | D | 26.50 | Marinated English lamb loin, fresh herbs, grilled peppers and tomato, aubergine puree
+Tavuk Shish | D | 24.50 | Chicken breast cubes, grilled peppers and tomato, cacik
+Shish Kofte | | 24.50 | Hand minced lamb, fresh herbs, grilled peppers and tomato, homemade chilli sauce
+Mixed Grill | D | 26.50 | Lamb shish, chicken shish, kofte, flamed peppers, tomato, homemade chilli sauce
+Baraka Special | D | 27.50 | Grilled diced lamb loin, fire roasted puree aubergine, yoghurt, paprika
+Iskender | D G | 27.00 | Grilled chicken and lamb shish, lamb kofte, yoghurt, tomato sauce, homemade diced bread
+Chicken Iskender | D G | 25.50 | Grilled chicken, yoghurt, tomato sauce, homemade diced bread
+Yogurtlu Kofte | D | 25.50 | Charcoal lamb skewers, tomato sauce, yoghurt, peppers, tomato
+Pirzola | D G | 28.50 | Lamb chops, sauteed potatoes (D), grilled pepper and tomato, gravy. Dairy free on request
+Rib Eye Steak | D G | 36.50 | 10oz, 28 days dry aged rib eye over coals, tenderstem broccoli, spiced sauteed potato (D), homemade peppercorn sauce
+-- House specials
+Lamb Tagine | N D | 24.50 | Braised neck of lamb, prunes, almonds, apricots, bulgur (D)(G)
+Mousakka | D | 24.00 | Layers of aubergine, peppers, potato, courgette and minced lamb, bechamel and mature cheddar gratin, bulgur (D)(G)
+Spicy Chicken | D | 25.50 | Pan fried chicken fillets, cured beef, rich tomato sauce, spiced new potato, bulgur (G)(D). Dairy free on request
+-- Seafood
+Seabass | D | 27.50 | Grilled wild sea bass fillet, spiced new potatoes, broccoli. Dairy free on request
+Sword Fish | D | 28.50 | Swordfish steak, wilted spinach, sauteed potatoes, homemade chilli sauce. Dairy free on request
+Salmon | D | 26.50 | Grilled fillet, spiced new potatoes, broccoli. Dairy free on request
+Fish Stew | D | 29.50 | Sea bass, prawns and squid stewed with fresh tomatoes. Dairy free on request
+Seafood Linguine | G | 25.50 | Prawns, salmon, mussels, spring onion, peppers, cherry tomato, spicy tomato sauce
+-- Vegetarian
+Hellim & Aubergine Gratin | D N V | 23.50 | Pan cooked aubergine and halloumi layers, fresh garlic tomato sauce, basil pesto, rocket, bulgur (G)(D)
+Artichoke Stew | VF | 21.50 | Artichoke hearts braised in olive oil, potato, carrot, peas, dill, tabbouleh salad (G)
+Vegetable Penne | G D V | 21.50 | Mixed vegetables, fresh tomato sauce, feta crumble. Vegan option on request
+-- Salads
+Avocado, Goat's Cheese & Pomegranate | G D N V | 21.50 | Green leaves, avocado, goat's cheese, pomegranate, olive oil
+Grilled Salmon Salad | | 24.50 | Green leaves, tomato, avocado, olive oil, lemon
+Hellim Salad | G D V | 19.50 | Halloumi, chopped avocado, red peppers, green leaves, red onion and croutons
+Grilled Chicken Salad | D | 21.50 | Green leaves, red peppers, artichoke, olive oil, lemon
+Vegan Salad | N VF | 19.00 | Green leaves, tomato, avocado, beetroot, apricot, walnut, olive oil, lemon
+-- Sides
+Bulgur Rice | G D V | 5.45 |
+Tenderstem Broccoli | D V | 7.45 | Dairy free on request
+Sauteed New Potatoes | D V | 7.45 | Dairy free on request
+Chunky Chips | VF | 5.95 |
+Grilled Artichoke Hearts, Rocket | VF | 7.45 |
+Feta Cheese Salad, Tomato, Red Onion, Parsley | D V | 7.95 |
+Green Leaves & Cucumber Mixed Salad | VF | 7.45 |
+Wilted Spinach, Olive Oil, Toasted Almonds | D N | 6.95 | Dairy or nut free on request
+Homemade Bread | G V | 3.95 |
+
+== dessert | Dessert | Pistachio, honey, mastic, and something from the bar.
+-- Desserts
+Baklava | D G N | 9.45 | Traditional Turkish pastry, honey syrup, pistachio, scoop of vanilla ice cream
+Tiramisu | D G | 9.95 | Sponge finger, mascarpone, egg white, cream, marsala
+Kazandibi | D G | 8.95 | Caramelised mastic milk pudding, cinnamon, vanilla ice cream
+Chocolate Cake | D G | 10.45 | With vanilla ice cream
+Ice Cream Selection | D N | 9.45 | Three scoops: dark chocolate, strawberry, vanilla, pistachio
+Lemon Sorbet | VF | 9.45 |
+Trillionaire Tart | VF | 10.45 |
+-- Tea & coffee
+Tea | | 4.50 | Breakfast, Earl Grey, Fresh Mint, Green, Camomile
+Coffee | | 4.75 | Espresso, Americano, Latte, Cappuccino, Turkish, Flat White
+Liqueur Coffee | | 9.95 | French, Irish, Baileys, Cointreau, Amaretto
+-- Digestive liquors | 8.25 each | set
+Amaretto |
+Limoncello |
+Grand Marnier |
+Cointreau |
+Grappa |
+Tia Maria |
+Kahlua |
+Baileys |
+Baileys Chocolate |
+Frangelico |
+Southern Comfort |
+Kummel Wolfschmidt |
+St-Germain Elderflower |
+Sambuca |
+Jägermeister |
+Amaro Del Capo |
+-- Brandy & Cognac
+Martell VS | | 8.45 |
+Janneau Grand Armagnac VSOP | | 9.25 |
+Pere Magloire Calvados VSOP | | 9.45 |
+Remy Martin 1738 | | 10.25 |
+Courvoisier XO | | 14.95 |
+Hennessy XO | | 23.45 |
+-- Dessert wine & port | | 75ml
+Dindarello Maculan | | 8.45 |
+La Fleur D'or Sauternes | | 8.25 |
+Ferreira Ruby Port | | 9.45 |
+Ferreira 10 Year Old Tawny Port | | 11.40 |
+
+== bar | Bar menu | Nibbles and boards, made for sharing over a drink.
+-- Sharing boards
+Cold Board | | 29.95 | Humus (VF), cacik (D)(V), spicy muhammara (G)(N)(V), olives (VF), served with bread (G)
+Hot Board | | 34.95 | Lamb shish (D), chicken shish (D), kofte, spicy sucuk
+-- Nibbles
+Olives | VF | 5.95 | Marinated and pitted green olives
+Nuts | N | 5.45 | Spiced mixed nuts
+Sigara Borek | G D V | 8.95 | Hand rolled pastry, feta, fresh herbs
+Honey Goat's Cheese | G D N V | 11.95 | Roasted goat's cheese, honey, pomegranate sauce, leaves, hazelnut
+Hellim | D V | 10.45 | Grilled hellim
+Octopus | | 12.95 | Octopus, onion, olives, olive oil
+Seared Tuna | G N | 12.95 | Black pepper seared tuna, moli-onion with walnut oil and soya sauce
+Kalamari | G | 10.95 | Deep fried squid, rocket, tartar sauce. Contains mustard
+Icli Kofte | G D N | 10.45 | Fried minced lamb, fresh herbs, pine nut, wrapped with bulgur
+Ciger Tava | G D | 10.95 | Seared lamb liver, sumac, red onion, parsley. Dairy free on request
+Grilled Sucuk | | 9.95 | Charcoal grilled Turkish beef sausage
+Sauteed Prawns | D | 10.95 | Prawns, tomato, spring onion, garlic. Chilli and dairy free options on request
+Chunky Chips | | 5.95 |
+
+== drinks | Drinks | Cocktails, Turkish wines and raki, and a long whiskey shelf.
+-- Cocktails: rum
+Pink Garden | | 12.95 | Bacardi Superior Rum, coconut liqueur, pineapple juice, cranberry juice, peach puree, lemon juice, agave syrup
+Caribbean Colada | | 12.95 | Bacardi Caribbean Spiced Rum, pineapple juice, cream of coconut, cinnamon syrup
+Frozen Strawberry or Passion Daiquiri | | 12.95 | Bacardi Carta Blanca Rum, Passoã, passion fruit purée (strawberry liqueur for strawberry daiquiri)
+Mojito | | 12.95 | Bacardi Superior Carta Blanca, lime wedges, brown sugar cube, fresh mint, soda. Strawberry or passion fruit
+Dark and Stormy | | 12.95 | Black rum, lime, ginger beer
+Long Island Iced Tea | | 12.95 | Bacardi Superior Rum, Bombay Sapphire Gin, Patrón Tequila, 42 Below Vodka, triple sec, lime juice, Coca Cola
+Mai Tai | | 12.95 | Bacardi Superior Carta Blanca, dark rum, Cointreau, amaretto, pineapple juice, orgeat syrup
+-- Cocktails: vodka
+Passion Rise | | 12.95 | Grey Goose Vodka, amaretto, passion fruit puree, lime juice
+Ocean Waves | | 12.95 | Grey Goose Vodka, St-Germain Elderflower Liqueur, grapefruit juice, lime juice, peach purée, orange bitters
+Espresso Martini | | 12.95 | Grey Goose Vodka, espresso, coffee liqueur
+French Martini | | 12.95 | Grey Goose Vodka, raspberry liqueur, pineapple juice
+Porn Star Martini | | 12.95 | Passion puree, Absolut Vanilla, Passoã, lime juice, fresh passion fruit
+-- Cocktails: whiskey
+Old Fashioned | | 12.95 | Maker's Mark, sugar cube, Angostura Bitters
+Whiskey Sour | | 12.95 | Woodford Reserve, Angostura Bitters, lime juice, egg white, sugar syrup
+Banana Old Fashioned | | 12.95 | Maker's Mark, sugar cube, Angostura Bitters, banana liqueur
+-- Cocktails: gin
+Negroni | | 12.95 | Bombay Sapphire, vermouth rosso, Campari, a twist of citrus rind
+Tom Collins | | 12.95 | Bombay Sapphire, lemon juice, agave nectar, pink grapefruit soda
+French 75 | | 12.95 | Gordon's Premium Pink Gin, lemon juice, syrup, Champagne
+-- Cocktails: tequila
+Mango and Chill | | 12.95 | Mango puree, Patrón Tequila, lime juice, agave syrup, served on the rocks with fresh chilli
+Paloma | | 12.95 | Patrón Reposado Tequila, grapefruit juice, lime juice, agave nectar, pink grapefruit soda
+Margarita | | 12.95 | Patrón Silver Tequila, orange liqueur, lime juice, agave nectar
+-- Spritz & liqueur
+Hugo Spritz | | 11.95 | St-Germain Elderflower Liqueur, prosecco, soda water, mint
+Aperol or Campari Spritz | | 11.95 | Aperol, prosecco, soda
+Pimm's O'Clock, jug | | 34.95 | Pimm's, lemonade, mixed fruits
+Kir Royal | | 12.95 | Crème de cassis, Champagne
+-- Mocktails
+Blushing Beauty | | 9.50 | Peach puree, apple juice, thyme, lemon juice
+Fruity Martini | | 9.50 | Passion fruit puree, vanilla syrup, passion fruit juice
+Virgin Mojito | | 9.50 | Lime wedges, brown sugar cube, fresh mint, topped with lemonade
+Berry Garden | | 9.50 | Pineapple, cranberry, peach puree, lemon juice, agave syrup
+Ginger Monkey | | 9.50 | Ginger beer, fresh mint and lime
+Coastal Spritz | | 10.50 | Pentire Coastal botanicals blended with blood orange, sea rosemary and oakwood, with soda or lemonade
+-- Raki | | 25ml/50ml/35cl/70cl
+Yeni Raki | | 6.95/10.45/52/80 |
+Tekirdag Gold | | 9.25/13.45/60/95 |
+Beylerbeyi Gobek | | 9.95/14.95/65/110 |
+-- White wine | | 175ml/250ml/Bottle
+First Fleet Chardonnay | | 8.45/11.95/29.50 | South-eastern Australia. Red apple and melon, dry yet well rounded
+Kleinkloof Chenin Blanc | | 9.45/13.45/33.50 | Coastal Region, South Africa. Pineapple, guava and citrus, crisp and refreshing
+Gavi Di Gavi La Meirana | | 12.95/17.95/47.50 | Italy. Greengage and almond, fresh and dry
+Picpoul De Pinet | | 11.45/15.95/39.50 | France. Citrus, pear and white flowers, suited to seafood
+Pinot Grigio | | 10.45/14.45/36.50 | Italy. Clean and nicely balanced, gentle floral aroma
+Albariño Sobre Lías, Casal Caeiro | | //44.50 | Rías Baixas, Spain. Citrus and green apple, a touch of salinity
+Sevilen, Sauvignon/Sultaniye | | 11.45/15.95/36.50 | Sevilen, Turkey. Floral aromas with tropical fruit, crisp acidity
+Featherdrop Sauvignon Blanc | | 11.45/16.45/39.50 | New Zealand. Lychee and green bell pepper, a long finish
+Foxwood Dawn Picked Viognier | | //34.50 | France. Ripe apricot and summer flowers
+Sancerre Domaine Millet | | //54.50 | Loire, France. Fresh and mineral, floral notes
+Chablis Domaine J-M Brocard | | 13.95/18.95/58.50 | Burgundy, France. Precise, pure and mineral
+Meursault Vieilles Vignes, Vincent Girardin | | //145 | Burgundy, France. Roasted almonds and white flowers
+-- Red wine | | 175ml/250ml/Bottle
+Montepulciano D'Abruzzo Podere | | 8.45/11.95/29.50 | Umani Ronchi, Italy. Plums and morello cherries, dry finish
+Tempranillo Conde Valdemar | | 10.45/14.50/33.50 | Rioja, Spain. Cherry fruit, violet, some creaminess
+Merlot Reserva Pionero, Morandé | | 10.95/14.95/36.50 | Valle Central, Chile. Ripe plum and raspberry, dark chocolate finish
+Les Templiers Pinot Noir | | 10.45/14.50/33.50 | France. Raspberry and gentle spice, light and silky
+Norton Lo Tengo Malbec | | 11.95/16.45/39.50 | Mendoza, Argentina. Cinnamon and cherry, velvety
+Primitivo Neprica Tormaresca | | 11.95/16.45/39.50 | Puglia, Italy. Black cherry and liquorice, soft tannins
+Shiraz Mathilda | | 11.45/16.00/39.50 | Victoria, Australia. Black fruit, black pepper and earth
+Regaleali Rosso Nero D'Avola | | //38.50 | Tasca, Sicily, Italy. Blackcurrant, wild strawberry, pomegranate
+Kocabag Kapadokia | | 10.45/14.45/34.50 | Cappadocia, Turkey. Boğazkere for power, Öküzgözü for elegance
+Cabernet Sauvignon Estate Reserve | | 11.00/15.45/38.50 | Morandé, Valle Central, Chile. Cassis, plum, chocolate and clove
+Promesa Rioja Reserva | | 13.95/16.95/44.50 | Rioja, Spain. Velvety, savoury, subtle oak
+Château Morillon, Saint-Émilion Grand Cru | | //52 | Bordeaux, France. Currant fruit, savoury and smoky
+Pèppoli Chianti Classico, Antinori | | //48 | Tuscany, Italy. Red fruit, vanilla and chocolate
+Château Perron Lalande De Pomerol | | //75 | Bordeaux, France. Red berries, sour cherry and spice
+Rioja Macan Clasico, Rothschild & Vega Sicilia | | //95 | Rioja, Spain. Blackberries, black liquorice and violets
+Gran Malbec X, Pulenta Estate | | //98 | Mendoza, Argentina. Black fruits, spices and mint
+Barolo Bussia | | //165 | Prunotto, Piedmont, Italy. Ripe stone fruit, floral and spicy
+Gevrey Chambertin | | //170 | Burgundy, France. Red cherries, redcurrant and orange rind
+-- Rosé wine | | 175ml/250ml/Bottle
+Poggio Alto Pinot Grigio Rosé | | 9.25/12.95/32 | Italy
+Domaine Coste Rosé | | 12.95/17.95/44.50 | Vin de Pays Côtes de Thongue, France
+Minuty Prestige | | //65 | Côtes de Provence Rosé
+-- Champagne & prosecco | | 125ml/Bottle
+Ca' Del Console Prosecco Extra Dry NV | | 9.50/39.50 | Veneto, Italy
+Ca' Del Console Prosecco Rosé NV | | 9.50/39.50 | Veneto, Italy
+Champagne Testulat Carte D'Or | | 13.45/85 | Brut Blanc de Noirs NV
+Champagne Drappier Carte D'Or | | /95 | Brut
+Laurent-Perrier | | /120 | La Cuvée NV
+Veuve Clicquot Brut Rosé NV | | /145 |
+Dom Pérignon | | /325 |
+-- Beer & cider | | Half/Pint or bottle
+Draught Beer | | 3.75/7.45 | Efes, Turkey. Asahi, Japan. Guinness, Ireland. Meantime Anytime IPA, England
+Bottled Beer | | /6.25 | Efes, Turkey. Asahi, Japan. Peroni, Italy. Skopelos, Greece. Asahi Non-Alcoholic, Japan
+Cornish Cider 500ml | | /6.95 | Raspberry & Elderflower, Supreme Session Apple, Cherry & Blackberry
+-- Soft drinks
+Still or Sparkling Water, 750ml | | 5.95 |
+Fresh Orange Juice | | 7.45 |
+Fruit Juice | | 5.95 | Cranberry, pineapple, apple, orange
+Spicy Tomato Juice | | 6.95 |
+Coke, Diet Coke, Lemonade | | 5.45 |
+Iced Tea, Peach or Lemon | | 5.45 |
+Red Bull | | 5.95 |
+Ginger Ale, Ginger Beer, Soda Water | | 4.95 |
+Appletiser | | 5.95 |
+Franklin Tonic, 200ml | | 2.50 | Valencian Orange, Pink Grapefruit, Indian, Light
+-- Gin | | 25ml/50ml
+Bombay Sapphire | | 6.95/10.45 |
+Gordon's Premium Pink | | 7.25/10.95 |
+Malfy | | 7.45/11.25 |
+City of London Dry Gin | | 7.45/11.25 |
+Monkey 47 Schwarzwald | | 7.95/11.45 |
+Tanqueray Flor de Sevilla | | 8.50/11.95 |
+Gin Mare | | 9.50/12.45 |
+Hendrick's | | 7.95/11.45 |
+Marylebone | | 8.95/13.45 |
+Silent Pool | | 9.95/12.95 |
+Plymouth | | 7.50/11.25 |
+Botanist | | 8.45/11.95 |
+Roku | | 7.50/11.25 |
+Three Seasons | | 11.95/17.95 |
+Tanqueray No.10 | | 9.50/12.45 |
+No.3 London | | 10.45/15.45 |
+Big Smoke Rhubarb and Pink Lemonade | | 10.45/15.45 |
+Pinkster | | 8.95/13.45 |
+Salcombe Gin Rosé Sainte Marie | | 11.45/17.25 |
+-- Vodka | | 25ml/50ml
+42 Below | | 6.95/10.45 |
+Ketel One | | 7.25/10.95 |
+Reyka | | 7.45/11.45 |
+Grey Goose | | 8.95/13.45 |
+Belvedere | | 8.95/13.45 |
+Tito's Handmade Vodka | | 7.25/10.45 |
+-- Rum | | 25ml/50ml
+Bacardi White Carta Blanca | | 6.45/9.95 |
+Bacardi Caribbean Spiced | | 6.95/10.45 |
+Bacardi Coconut | | 6.95/10.45 |
+Diplomatico Mantuano | | 7.95/11.45 |
+Diplomatico Reserva Exclusiva | | 8.95/13.45 |
+Kraken Spiced Rum | | 7.45/11.45 |
+Dead Man's Fingers Spiced | | 9.50/14.45 |
+Ron Zacapa 23yr Black Label | | 10.45/15.45 |
+Havana Club Selección | | 9.95/14.45 |
+-- Tequila | | 25ml
+Patrón Silver | | 6.95 |
+Patrón Reposado | | 7.25 |
+Patrón Añejo | | 8.45 |
+Quiquiriqui Matatlán Mezcal | | 8.95 |
+Patrón XO Coffee | | 7.45 |
+Tequila Rose | | 6.45 |
+Tequila Blanco | | 6.45 |
+-- Brandy & Cognac | | 25ml
+Martell VS | | 8.50 |
+Remy Martin 1738 | | 10.50 |
+Hennessy XO | | 12.50 |
+Janneau Grand Armagnac VSOP | | 9.50 |
+Pere Magloire Calvados VSOP | | 11.50 |
+-- Shots
+Jäger Bomb | | 7.50 | Jägermeister, Red Bull
+Baby Guinness | | 7.50 | Kahlua, Baileys
+B52 | | 7.50 | Kahlua, Baileys, Grand Marnier
+Turkish Touch | | 7.50 | Tequila Rose, Baileys
+Patrón XO Café | | 7.45 | Coffee liqueur
+-- Whiskey | | 25ml/50ml
+Jameson Irish | | 6.95/10.45 | Irish blended
+Monkey Shoulder | | 7.45/11.45 | Blended malt Scotch
+Glenmorangie | | 7.95/11.95 | Highland single malt Scotch
+Auchentoshan Three Wood | | 8.45/13.45 | Lowland single malt Scotch
+Macallan Double Cask Gold 12 Year Old | | 12.95/19.95 | Single malt Scotch
+Bowmore 15 Year Old Islay | | 10.45/15.45 | Single malt Scotch
+Yamazaki 12 Year Old | | 16.45/24.45 | Japanese single malt
+Knob Creek Kentucky | | 8.45/12.45 | Straight bourbon
+Woodford Reserve | | 7.95/11.95 | Kentucky straight bourbon
+Jack Daniel's Single Barrel | | 7.45/10.45 | Tennessee whisky
+Pike Creek 10 Year Old | | 9.45/14.45 | Blended Canadian
+Jameson Black Barrel | | 8.95/13.45 | Irish blended
+Hibiki Harmony | | 11.95/17.95 | Japanese blended
+Chivas 18 Gold Signature | | 10.45/15.45 | Blended Scotch
+Haig Club | | 9.45/14.45 | Single grain Scotch
+Johnnie Walker Double | | 9.95/14.95 | Blended Scotch
+Maker's Mark | | 8.45/12.45 | Kentucky bourbon
+Johnnie Walker Blue Label | | 14.45/21.45 | Blended Scotch
+Talisker 10 Year Old | | 10.95/16.45 | Island single malt Scotch
+Lagavulin | | 9.45/14.45 | Islay single malt Scotch
+Oban Highland 14 Year Old | | 10.45/15.45 | Single malt Scotch
+Glenfiddich | | 7.95/11.95 | Single malt Scotch
+Penderyn Madeira Finish | | 8.95/13.45 | Single malt Welsh
+Bimber Apogee XII 12 Year Old | | 9.95/14.95 | Pure malt English
+Four Roses Original | | 8.45/12.45 | Straight Kentucky bourbon
+
+== christmas | Christmas | Two set menus for the season.
+-- A Festive Taste of Türkiye, starters | 54 per person | set
+Humus | VF
+Cacik | D V
+Kisir | G VF
+Dolma | VF
+Sigara Borek | G D V
+Tabbouleh | G VF
+Bread | G V
+-- A Festive Taste of Türkiye, mains | then baklava | set
+Mixed Grill | D
+Lamb Tagine | N D G
+Chicken Shish | D
+Grilled Salmon | D
+Goat's Cheese & Avocado Salad | G D N V
+Hellim & Aubergine Gratin | G D N V
+-- A Celebration of Turkish Flavours, starters | 60 per person | set
+Humus | VF
+Cacik | D V
+Tabbouleh | G VF
+Sucuk |
+Kalamar | G
+Borek | G D V
+Falafel | VF
+Bread | G V
+-- A Celebration of Turkish Flavours, mains | then baklava | set
+Mixed Grill | D
+Kuzu Shish | D
+Tavuk Shish | D
+Iskender | D G
+Lamb Chops | D G
+Fish Stew | D
+Sword Fish | D
+Hellim & Aubergine Gratin | G D N V
+Vegan Salad | N VF
+Grilled Chicken Salad | D
+-- Sides
+Bulgur Rice | G D V | 5.45 |
+Tenderstem Broccoli | D V | 7.45 |
+Chunky Chips | VF | 5.95 |
+Green Leaves & Cucumber | VF | 7.45 |
